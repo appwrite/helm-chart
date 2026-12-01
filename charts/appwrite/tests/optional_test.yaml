@@ -120,6 +120,15 @@ tests:
             _APP_EMBEDDING: enabled
             _APP_EMBEDDING_ENDPOINT: http://aw-appwrite-embedding:3000/embed
 
+  - it: runs the pinned autogravity image when enabled
+    template: templates/autogravity/deployment.yaml
+    set:
+      autogravity.enabled: true
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/appwrite/autogravity:0.0.13
+
   - it: gives Chromium a writable /tmp and shared memory
     template: templates/browser/deployment.yaml
     set:

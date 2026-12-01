@@ -44,7 +44,7 @@ annotations:
     - name: appwrite
       image: docker.io/appwrite/appwrite:2.7.4
     - name: autogravity
-      image: ghcr.io/appwrite/autogravity:0.0.12
+      image: ghcr.io/appwrite/autogravity:0.0.13
     - name: browser
       image: docker.io/appwrite/browser:0.3.16
     - name: builds

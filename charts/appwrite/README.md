@@ -968,7 +968,7 @@ The build orchestrator and the executor.
 | autogravity.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | autogravity.image.registry | string | `"ghcr.io"` | Image registry. |
 | autogravity.image.repository | string | `"appwrite/autogravity"` | Image repository. |
-| autogravity.image.tag | string | `"0.0.12"` | Image tag. |
+| autogravity.image.tag | string | `"0.0.13"` | Image tag. |
 | autogravity.modelBackend | string | `"focalnet"` | Model backend (`MODEL_BACKEND`). |
 | autogravity.nodeSelector | object | `{}` | Node selector. Empty inherits `defaults.nodeSelector`. |
 | autogravity.podAnnotations | object | `{}` | Pod annotations, merged over `defaults.podAnnotations`. |

@@ -2001,7 +2001,7 @@ autogravity:
     # -- Image repository.
     repository: appwrite/autogravity
     # -- Image tag.
-    tag: 0.0.12
+    tag: 0.0.13
     # -- Image digest.
     digest: ""
     # -- Image pull policy.
