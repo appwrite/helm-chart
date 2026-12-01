@@ -8,6 +8,10 @@ annotation in `charts/appwrite/Chart.yaml`.
 
 ## [Unreleased]
 
+## [2.3.4] - 2026-12-01
+
+Appwrite 2.7.4, with a patched browser image.
+
 ### Security
 
 - `appwrite/browser` 0.3.19, which overrides basic-ftp to 6.2.6 and clears the high CVE-2026-102990 finding (quadratic-time CPU use when parsing FTP directory listings) in basic-ftp 5.3.1. It also brings the 0.3.17 and 0.3.18 fixes: the server stays up when Chromium closes during a Lighthouse report, and the report fails instead of hanging.
