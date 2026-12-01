@@ -56,7 +56,7 @@ annotations:
     - name: database
       image: docker.io/appwrite/postgres:0.3.3
     - name: database-exporter
-      image: quay.io/prometheuscommunity/postgres-exporter:v0.20.1
+      image: quay.io/prometheuscommunity/postgres-exporter:v0.21.1
     - name: dind
       image: docker.io/library/docker:29.9.3-dind
     - name: embedding
@@ -74,5 +74,5 @@ annotations:
     - name: redis-exporter
       image: docker.io/oliver006/redis_exporter:v1.96.0-alpine
     - name: s3
-      image: docker.io/chrislusf/seaweedfs:4.52
+      image: docker.io/chrislusf/seaweedfs:4.56
   artifacthub.io/displayName: Appwrite

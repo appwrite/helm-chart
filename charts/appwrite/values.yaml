@@ -373,7 +373,7 @@ database:
         # -- Image repository.
         repository: prometheuscommunity/postgres-exporter
         # -- Image tag.
-        tag: v0.20.1
+        tag: v0.21.1
         # -- Image digest.
         digest: ""
         # -- Image pull policy.
@@ -706,7 +706,7 @@ storage:
         # -- Image repository.
         repository: chrislusf/seaweedfs
         # -- Image tag.
-        tag: "4.52"
+        tag: "4.56"
         # -- Image digest.
         digest: ""
         # -- Image pull policy.

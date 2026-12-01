@@ -133,7 +133,7 @@ tests:
           value: metrics
       - equal:
           path: spec.template.spec.containers[1].image
-          value: quay.io/prometheuscommunity/postgres-exporter:v0.20.1
+          value: quay.io/prometheuscommunity/postgres-exporter:v0.21.1
       - contains:
           path: spec.template.spec.containers[1].env
           content:
