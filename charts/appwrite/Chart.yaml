@@ -54,7 +54,7 @@ annotations:
     - name: autogravity
       image: ghcr.io/appwrite/autogravity:0.0.13
     - name: browser
-      image: docker.io/appwrite/browser:0.3.16
+      image: docker.io/appwrite/browser:0.3.19
     - name: builds
       image: ghcr.io/open-runtimes/orchestrator/job-sidecar:5.1.0
     - name: clickhouse
