@@ -120,6 +120,13 @@ tests:
             _APP_EMBEDDING: enabled
             _APP_EMBEDDING_ENDPOINT: http://aw-appwrite-embedding:3000/embed
 
+  - it: runs the pinned browser image
+    template: templates/browser/deployment.yaml
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/appwrite/browser:0.3.19
+
   - it: runs the pinned autogravity image when enabled
     template: templates/autogravity/deployment.yaml
     set:
