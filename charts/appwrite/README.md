@@ -321,7 +321,7 @@ The main database, built-in PostgreSQL or your own, and the optional DocumentsDB
 | database.builtin.metrics.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | database.builtin.metrics.image.registry | string | `"quay.io"` | Image registry. |
 | database.builtin.metrics.image.repository | string | `"prometheuscommunity/postgres-exporter"` | Image repository. |
-| database.builtin.metrics.image.tag | string | `"v0.20.1"` | Image tag. |
+| database.builtin.metrics.image.tag | string | `"v0.21.1"` | Image tag. |
 | database.builtin.metrics.resources | object | `{"limits":{"memory":"128Mi"},"requests":{"cpu":"10m","memory":"32Mi"}}` | Resource requests and limits of the exporter. |
 | database.builtin.nodeSelector | object | `{}` | Node selector. Empty inherits `defaults.nodeSelector`. |
 | database.builtin.persistence.accessModes | list | `["ReadWriteOnce"]` | Access modes. |
@@ -479,7 +479,7 @@ Where files go (the volume or S3), and the `/storage` volume.
 | storage.s3.builtin.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | storage.s3.builtin.image.registry | string | `"docker.io"` | Image registry. |
 | storage.s3.builtin.image.repository | string | `"chrislusf/seaweedfs"` | Image repository. |
-| storage.s3.builtin.image.tag | string | `"4.52"` | Image tag. |
+| storage.s3.builtin.image.tag | string | `"4.56"` | Image tag. |
 | storage.s3.builtin.nodeSelector | object | `{}` | Node selector. Empty inherits `defaults.nodeSelector`. |
 | storage.s3.builtin.persistence.accessModes | list | `["ReadWriteOnce"]` | Access modes. |
 | storage.s3.builtin.persistence.annotations | object | `{}` | Annotations for the PersistentVolumeClaim. |

@@ -11,6 +11,8 @@ annotation in `charts/appwrite/Chart.yaml`.
 ### Security
 
 - `appwrite/postgres` 0.3.3, `appwrite/browser` 0.3.16, `appwrite/exiftool` 0.1.5 and `appwrite/embedding` 0.3.4, each rebuilt with zstd 1.5.7+dfsg-1+deb13u1, which clears the high CVE-2026-124851 finding in all four images. Embedding 0.3.4 rebuilds 0.3.3 without code changes and stays on the 0.3 line that Appwrite 2.7 uses. Browser 0.3.16 also restarts Chromium when the container goes over its memory budget, where it used to close only the newest capture. The Console image (`appwrite/new`) keeps 1.2.181, the version Appwrite 2.7.4 ships with, so its zstd finding stays until Appwrite moves to a newer Console.
+- `prometheuscommunity/postgres-exporter` v0.21.1 (the optional PostgreSQL metrics sidecar), built with Go 1.27 and current `golang.org/x/net`, `x/text` and `x/crypto`, which clears the 21 high Go standard-library and module findings in v0.20.1. v0.21 wraps counters above 2^53, so the first scrape after the upgrade can show one false `rate()` spike on very large counters, and it logs a deprecation warning for the `DATA_SOURCE_URI` variable the chart sets; that variable keeps working until v0.22.
+- `chrislusf/seaweedfs` 4.56 (the built-in S3 storage), built with `golang.org/x/net` 0.62.0, which clears the high CVE-2026-78661 finding in 4.52.
 
 ## [2.3.2] - 2026-11-26
 
