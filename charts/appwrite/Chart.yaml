@@ -2,7 +2,7 @@ apiVersion: v2
 name: appwrite
 description: Appwrite, the open-source backend platform, on Kubernetes. Deploys the API, console, realtime, workers and schedulers with optional built-in PostgreSQL, Redis and ClickHouse.
 type: application
-version: 2.3.2
+version: 2.3.3
 appVersion: "2.7.4"
 kubeVersion: ">=1.29.0-0"
 home: https://github.com/appwrite/helm-chart
@@ -24,7 +24,7 @@ maintainers:
 annotations:
   artifacthub.io/license: BSD-3-Clause
   artifacthub.io/prerelease: "false"
-  artifacthub.io/containsSecurityUpdates: "false"
+  artifacthub.io/containsSecurityUpdates: "true"
   artifacthub.io/category: database
   artifacthub.io/links: |
     - name: Chart source
@@ -38,8 +38,16 @@ annotations:
     - name: support
       url: https://github.com/appwrite/helm-chart/issues
   artifacthub.io/changes: |
-    - kind: fixed
-      description: Appwrite 2.7.4 (`appVersion`), rebuilt on PHP 8.5.13 (`appwrite/base` 2.2.13), which fixes an OPcache bug that could make a worker reject every `DateTime` value (`must be of type DateTime, DateTime given`) until it restarted. It uses the same migration as 2.7.1–2.7.3, so the migrate Job changes no data on an install already on 2.7, and it adds no environment variables. The chart already ships `openruntimes/executor` 1.3.7, which 2.7.4 moves to.
+    - kind: security
+      description: '`appwrite/postgres` 0.3.3, `appwrite/browser` 0.3.16, `appwrite/exiftool` 0.1.5 and `appwrite/embedding` 0.3.4, each rebuilt with zstd 1.5.7+dfsg-1+deb13u1, which clears the high CVE-2026-124851 finding in all four images. Embedding 0.3.4 rebuilds 0.3.3 without code changes and stays on the 0.3 line that Appwrite 2.7 uses. Browser 0.3.16 also restarts Chromium when the container goes over its memory budget, where it used to close only the newest capture. The Console image (`appwrite/new`) keeps 1.2.181, the version Appwrite 2.7.4 ships with, so its zstd finding stays until Appwrite moves to a newer Console.'
+    - kind: security
+      description: '`prometheuscommunity/postgres-exporter` v0.21.1 (the optional PostgreSQL metrics sidecar), built with Go 1.27 and current `golang.org/x/net`, `x/text` and `x/crypto`, which clears the 21 high Go standard-library and module findings in v0.20.1. v0.21 wraps counters above 2^53, so the first scrape after the upgrade can show one false `rate()` spike on very large counters, and it logs a deprecation warning for the `DATA_SOURCE_URI` variable the chart sets; that variable keeps working until v0.22.'
+    - kind: security
+      description: '`chrislusf/seaweedfs` 4.56 (the built-in S3 storage), built with `golang.org/x/net` 0.62.0, which clears the high CVE-2026-78661 finding in 4.52.'
+    - kind: security
+      description: '`openruntimes/executor` 1.3.8 and `appwrite/geo` 0.3.11, rebuilt with libxml2 2.13.9-r2 and 2.13.9-r5, which clears the 13 high libxml2 findings in executor 1.3.7 and geo 0.3.10. Neither release changes code: executor 1.3.8 only updates its CI actions, and geo 0.3.11 only updates its Composer base image.'
+    - kind: security
+      description: '`appwrite/autogravity` 0.0.13, rebuilt with libpam 1.5.2-6+deb12u3, zlib1g 1:1.2.13.dfsg-1+deb12u1 and libzstd1 1.5.4+dfsg2-5+deb12u1, which clears the 6 high findings for CVE-2025-6020, CVE-2026-85091 and CVE-2026-124851 in 0.0.12. It ships the same ONNX Runtime 1.23.2 library as 0.0.12, now downloaded from Microsoft''s NuGet package because the GitHub release archives are gone.'
   artifacthub.io/images: |
     - name: appwrite
       image: docker.io/appwrite/appwrite:2.7.4
