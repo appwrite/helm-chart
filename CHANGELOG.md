@@ -8,6 +8,11 @@ annotation in `charts/appwrite/Chart.yaml`.
 
 ## [Unreleased]
 
+### Security
+
+- `appwrite/browser` 0.3.20, which updates ws to 7.5.14 and 8.23.0 and clears the high CVE-2026-140009 finding in ws 8.22.2.
+- `openruntimes/executor` 1.3.9 and `appwrite/geo` 0.3.12, rebuilds with no code changes that pick up openssl 3.5.10-r0, which clears the high CVE-2026-107494 and CVE-2026-124709 findings in openssl 3.5.9. Geo 0.3.12 also has busybox 1.37.0-r32.
+
 ## [2.3.4] - 2026-12-01
 
 Appwrite 2.7.4, with a patched browser image.

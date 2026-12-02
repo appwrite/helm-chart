@@ -196,7 +196,7 @@ tests:
     asserts:
       - equal:
           path: spec.template.spec.containers[0].image
-          value: docker.io/appwrite/geo:0.3.11
+          value: docker.io/appwrite/geo:0.3.12
       - contains:
           path: spec.template.spec.containers[0].env
           content: {name: GEO_PORT, value: "8080"}
