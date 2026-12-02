@@ -8,6 +8,10 @@ annotation in `charts/appwrite/Chart.yaml`.
 
 ## [Unreleased]
 
+## [2.3.5] - 2026-12-02
+
+Appwrite 2.7.4, with patched browser, executor and geo images.
+
 ### Security
 
 - `appwrite/browser` 0.3.20, which updates ws to 7.5.14 and 8.23.0 and clears the high CVE-2026-140009 finding in ws 8.22.2.
