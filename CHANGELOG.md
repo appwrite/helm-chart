@@ -11,6 +11,11 @@ annotation in `charts/appwrite/Chart.yaml`.
 ### Security
 
 - `appwrite/browser` 0.3.22, `appwrite/postgres` 0.3.4 and `appwrite/exiftool` 0.1.6, rebuilds that pick up Debian's libssl3t64 3.5.10-1~deb13u1, which clears the high CVE-2026-107494 and CVE-2026-124709 findings in openssl 3.5.9. Browser 0.3.21 also runs each Lighthouse report in its own process, so the server no longer grows with every report. Postgres stays on PostgreSQL 18.7.
+- `appwrite/embedding` 0.4.2, which has the same libssl3t64 3.5.10-1~deb13u1 and clears CVE-2026-107494 and CVE-2026-124709 in the embedding image.
+
+### Changed
+
+- Embedding 0.4 rejects a text over the model's token limit with a 400 instead of silently truncating it. The cap is 2048 tokens by default (`EMBEDDING_MAX_TOKENS`). With Appwrite 2.7.4, a batch that contains such a text returns an error for every text in that batch, so split long texts before embedding them. Embedding is disabled by default.
 
 ## [2.3.5] - 2026-12-02
 

@@ -2135,7 +2135,7 @@ embedding:
     # -- Image repository.
     repository: appwrite/embedding
     # -- Image tag.
-    tag: 0.3.4
+    tag: 0.4.2
     # -- Image digest.
     digest: ""
     # -- Image pull policy.

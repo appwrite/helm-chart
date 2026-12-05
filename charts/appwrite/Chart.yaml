@@ -62,7 +62,7 @@ annotations:
     - name: dind
       image: docker.io/library/docker:29.9.3-dind
     - name: embedding
-      image: docker.io/appwrite/embedding:0.3.4
+      image: docker.io/appwrite/embedding:0.4.2
     - name: executor
       image: docker.io/openruntimes/executor:1.3.9
     - name: exiftool

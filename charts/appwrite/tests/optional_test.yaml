@@ -143,6 +143,15 @@ tests:
           path: spec.template.spec.containers[0].image
           value: ghcr.io/appwrite/autogravity:0.0.13
 
+  - it: runs the pinned embedding image when enabled
+    template: templates/embedding/deployment.yaml
+    set:
+      embedding.enabled: true
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/appwrite/embedding:0.4.2
+
   - it: gives Chromium a writable /tmp and shared memory
     template: templates/browser/deployment.yaml
     set:
