@@ -125,7 +125,7 @@ tests:
     asserts:
       - equal:
           path: spec.template.spec.containers[0].image
-          value: docker.io/appwrite/browser:0.3.20
+          value: docker.io/appwrite/browser:0.3.22
 
   - it: runs the pinned autogravity image when enabled
     template: templates/autogravity/deployment.yaml

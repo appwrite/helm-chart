@@ -285,7 +285,7 @@ database:
       # -- Image repository. Appwrite's image is PostgreSQL 18 with the extensions Appwrite needs.
       repository: appwrite/postgres
       # -- Image tag.
-      tag: 0.3.3
+      tag: 0.3.4
       # -- Image digest.
       digest: ""
       # -- Image pull policy.
@@ -1936,7 +1936,7 @@ browser:
     # -- Image repository.
     repository: appwrite/browser
     # -- Image tag.
-    tag: 0.3.20
+    tag: 0.3.22
     # -- Image digest.
     digest: ""
     # -- Image pull policy.
@@ -2067,7 +2067,7 @@ exiftool:
     # -- Image repository.
     repository: appwrite/exiftool
     # -- Image tag.
-    tag: 0.1.5
+    tag: 0.1.6
     # -- Image digest.
     digest: ""
     # -- Image pull policy.
