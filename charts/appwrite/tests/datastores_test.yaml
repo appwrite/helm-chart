@@ -22,6 +22,13 @@ tests:
           path: spec.volumeClaimTemplates[0].spec.resources.requests.storage
           value: 10Gi
 
+  - it: runs the pinned PostgreSQL image
+    template: templates/postgresql/statefulset.yaml
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/appwrite/postgres:0.3.4
+
   - it: passes extra PostgreSQL settings
     template: templates/postgresql/statefulset.yaml
     set:

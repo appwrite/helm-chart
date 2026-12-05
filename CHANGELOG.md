@@ -8,6 +8,10 @@ annotation in `charts/appwrite/Chart.yaml`.
 
 ## [Unreleased]
 
+### Security
+
+- `appwrite/browser` 0.3.22, `appwrite/postgres` 0.3.4 and `appwrite/exiftool` 0.1.6, rebuilds that pick up Debian's libssl3t64 3.5.10-1~deb13u1, which clears the high CVE-2026-107494 and CVE-2026-124709 findings in openssl 3.5.9. Browser 0.3.21 also runs each Lighthouse report in its own process, so the server no longer grows with every report. Postgres stays on PostgreSQL 18.7.
+
 ## [2.3.5] - 2026-12-02
 
 Appwrite 2.7.4, with patched browser, executor and geo images.
