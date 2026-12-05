@@ -7,9 +7,9 @@ KUBE_VERSIONS    ?= 1.29.0 1.32.0 1.35.0 1.37.0
 APP_VERSION      ?= $(shell awk '/^appVersion:/ {gsub(/"/, "", $$2); print $$2}' $(CHART)/Chart.yaml)
 KIND_CLUSTER     ?= appwrite
 VALUES           ?= $(CHART)/ci/default-values.yaml
-HELM_UNITTEST    ?= v1.2.1
-HELM_SCHEMA      ?= v2.6.0
-ZIZMOR           ?= 1.30.1
+HELM_UNITTEST    ?= v1.3.0
+HELM_SCHEMA      ?= v2.6.1
+ZIZMOR           ?= 1.33.1
 CRD_SCHEMAS      ?= https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json
 # Values files in examples/, each a space-free list of files joined with "+"
 # (applied in order with -f). Overlays are checked on top of a base file.
