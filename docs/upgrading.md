@@ -18,6 +18,7 @@ the chart upgrades Appwrite. You can pin a different Appwrite version with
 | 2.3.3 | 2.7.4 |
 | 2.3.4 | 2.7.4 |
 | 2.3.5 | 2.7.4 |
+| 2.3.6 | 2.7.4 |
 
 The [changelog](../CHANGELOG.md) lists what changed in each chart version,
 and [version notes](#version-notes) what you have to do about it.
@@ -189,6 +190,15 @@ first. Each entry says what changed, what to do, and shows the values before
 and after. A release without an entry needs nothing beyond `helm upgrade`.
 When you skip versions, apply the entries of every version in between,
 oldest first.
+
+### To 2.3.6
+
+Only if you set `embedding.enabled: true`: embedding 0.4.2 rejects a text
+over the model's token limit instead of truncating it. The limit is 2048
+tokens by default, set by `EMBEDDING_MAX_TOKENS`. Appwrite 2.7.4 then returns
+`Error while generating embedding` for every text in the batch that held it.
+Split long texts into chunks before you send them to `/v1/embeddings/text`.
+Nothing else changes; the other image updates are rebuilds.
 
 ### To 2.2.0
 
