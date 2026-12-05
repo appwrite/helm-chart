@@ -8,6 +8,10 @@ annotation in `charts/appwrite/Chart.yaml`.
 
 ## [Unreleased]
 
+## [2.3.7] - 2026-12-05
+
+Appwrite 2.7.5.
+
 ### Security
 
 - Appwrite 2.7.5 (`appVersion`), whose lock file updates symfony/serializer to 8.1.13 and clears the high CVE-2026-133761 finding in 8.1.11. It also updates twig/twig, spomky-labs/otphp, symfony/http-client and web-auth/webauthn-lib to patch releases for published advisories. It uses the same migration as 2.7.1–2.7.4, so the migrate Job changes no data on an install already on 2.7, and it adds no environment variables. Its other change, an orchestrator API key and volume allowlist, is for Docker Compose; the chart already gives the orchestrator its key.
