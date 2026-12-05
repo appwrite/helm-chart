@@ -3,10 +3,10 @@ name: appwrite
 description: Appwrite, the open-source backend platform, on Kubernetes. Deploys the API, console, realtime, workers and schedulers with optional built-in PostgreSQL, Redis and ClickHouse.
 type: application
 version: 2.3.6
-appVersion: "2.7.4"
+appVersion: "2.7.5"
 kubeVersion: ">=1.29.0-0"
 home: https://github.com/appwrite/helm-chart
-icon: https://raw.githubusercontent.com/appwrite/appwrite/2.7.4/public/images/logos/appwrite-icon.svg
+icon: https://raw.githubusercontent.com/appwrite/appwrite/2.7.5/public/images/logos/appwrite-icon.svg
 sources:
   - https://github.com/appwrite/helm-chart
   - https://github.com/appwrite/appwrite
@@ -46,7 +46,7 @@ annotations:
       description: Embedding 0.4 rejects a text over the model's token limit with a 400 instead of silently truncating it. The cap is 2048 tokens by default (`EMBEDDING_MAX_TOKENS`). With Appwrite 2.7.4, a batch that contains such a text returns an error for every text in that batch, so split long texts before embedding them. Embedding is disabled by default.
   artifacthub.io/images: |
     - name: appwrite
-      image: docker.io/appwrite/appwrite:2.7.4
+      image: docker.io/appwrite/appwrite:2.7.5
     - name: autogravity
       image: ghcr.io/appwrite/autogravity:0.0.13
     - name: browser
