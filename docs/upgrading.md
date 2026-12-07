@@ -20,6 +20,7 @@ the chart upgrades Appwrite. You can pin a different Appwrite version with
 | 2.3.5 | 2.7.4 |
 | 2.3.6 | 2.7.4 |
 | 2.3.7 | 2.7.5 |
+| 2.3.8 | 2.7.5 |
 
 The [changelog](../CHANGELOG.md) lists what changed in each chart version,
 and [version notes](#version-notes) what you have to do about it.
