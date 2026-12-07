@@ -578,7 +578,7 @@ clickhouse:
       # -- Image repository.
       repository: clickhouse/clickhouse-server
       # -- Image tag.
-      tag: 26.11.12-alpine
+      tag: 26.8.57-alpine
       # -- Image digest.
       digest: ""
       # -- Image pull policy.

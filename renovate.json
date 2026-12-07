@@ -273,6 +273,13 @@
       "enabled": false
     },
     {
+      "description": "Follow ClickHouse's LTS lines (x.3 and x.8) only: a release between them is supported for a few months, and 26.7 already needed init.sh changes",
+      "matchPackageNames": [
+        "docker.io/clickhouse/clickhouse-server"
+      ],
+      "allowedVersions": "/^\\d+\\.(3|8)\\.\\d+-alpine$/"
+    },
+    {
       "description": "Group GitHub Actions updates",
       "matchManagers": [
         "github-actions"

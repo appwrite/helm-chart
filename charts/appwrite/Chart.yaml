@@ -50,7 +50,7 @@ annotations:
     - name: builds
       image: ghcr.io/open-runtimes/orchestrator/job-sidecar:5.1.0
     - name: clickhouse
-      image: docker.io/clickhouse/clickhouse-server:26.11.12-alpine
+      image: docker.io/clickhouse/clickhouse-server:26.8.57-alpine
     - name: console
       image: docker.io/appwrite/new:1.2.181-self-hosted
     - name: database

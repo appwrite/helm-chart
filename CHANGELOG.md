@@ -8,6 +8,14 @@ annotation in `charts/appwrite/Chart.yaml`.
 
 ## [Unreleased]
 
+### Security
+
+- ClickHouse 26.8.57-alpine, the newest patch of the 26.8 LTS line, which clears the high CVE-2026-107494 and CVE-2026-124709 (OpenSSL) and CVE-2026-140044 (BusyBox) findings in 26.8.36. The chart stays on ClickHouse's LTS releases.
+
+### Changed
+
+- Docker 29.10.1-dind for the executor and redis_exporter v1.99.0-alpine. Trivy reports the same high findings in them as in 29.9.3-dind and v1.96.0-alpine.
+
 ## [2.3.7] - 2026-12-05
 
 Appwrite 2.7.5.
