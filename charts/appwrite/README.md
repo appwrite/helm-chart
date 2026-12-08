@@ -724,7 +724,7 @@ The SMTP server Appwrite sends mail through.
 | tasks.tolerations | list | `[]` | Tolerations. Empty inherits `defaults.tolerations`. |
 | workers.affinity | object | `{}` | Affinity. Empty inherits `defaults.affinity`. |
 | workers.combined.cpuNum | string | `""` | CPUs Appwrite sizes its connection pools for (`_APP_CPU_NUM`). Derived from resources when empty. |
-| workers.combined.maxCoroutines | int | `67` | Coroutine budget used to size connection pools (`_APP_WORKER_MAX_COROUTINES`). The default is the sum of every queue's concurrency in Appwrite's own combined worker. |
+| workers.combined.maxCoroutines | int | `75` | Coroutine budget used to size connection pools (`_APP_WORKER_MAX_COROUTINES`). The default is the sum of every queue's concurrency in Appwrite's own combined worker. |
 | workers.combined.processes | int | `1` | Worker processes per pod (`_APP_WORKERS_NUM`). Must be 1: each process would consume the `databases` queue. |
 | workers.combined.replicaCount | int | `1` | Replicas. Capped at 1, because the `databases` queue must have a single consumer; use `separate` or `grouped` to scale other queues. |
 | workers.combined.resources | object | `{"limits":{"memory":"2Gi"},"requests":{"cpu":"250m","memory":"512Mi"}}` | Resource requests and limits. |
@@ -789,8 +789,8 @@ The SMTP server Appwrite sends mail through.
 | workers.queues.functions.autoscaling.maxReplicas | int | `5` | Maximum replicas. |
 | workers.queues.functions.autoscaling.minReplicas | int | `1` | Minimum replicas. |
 | workers.queues.functions.autoscaling.targetCPUUtilizationPercentage | int | `75` | Target average CPU utilisation, in percent. |
-| workers.queues.functions.enabled | bool | `true` | Consume the `functions` queue. Function executions (needs the executor, see `compute`). Runs the `<tag>-worker-functions` image in every mode. |
-| workers.queues.functions.maxCoroutines | int | `8` | Concurrent executions (`_APP_WORKER_MAX_COROUTINES`). |
+| workers.queues.functions.enabled | bool | `true` | Consume the `functions` queue. Function executions (needs the executor, see `compute`). |
+| workers.queues.functions.maxCoroutines | int | `8` | Concurrent jobs per process (`_APP_WORKER_MAX_COROUTINES`). |
 | workers.queues.functions.replicaCount | int | `1` | Replicas. |
 | workers.queues.functions.resources | object | `{}` | Resource requests and limits. Empty inherits `workers.resources`. |
 | workers.queues.jobs.autoscaling.enabled | bool | `false` | Create a HorizontalPodAutoscaler. |
@@ -1123,7 +1123,7 @@ Image, security contexts, scheduling defaults, names, labels and extra objects.
 | image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | image.registry | string | `"docker.io"` | Image registry. |
 | image.repository | string | `"appwrite/appwrite"` | Image repository. |
-| image.tag | string | `""` | Image tag. Defaults to the chart appVersion. The functions, mails and executions workers run `<tag>-worker-<name>` from the same repository. |
+| image.tag | string | `""` | Image tag. Defaults to the chart appVersion. The mails and executions workers run `<tag>-worker-<name>` from the same repository. |
 | nameOverride | string | `""` | Override the chart name used in resource names. |
 | podSecurityContext | object | `{"fsGroup":82,"fsGroupChangePolicy":"OnRootMismatch","runAsGroup":82,"runAsNonRoot":true,"runAsUser":82,"seccompProfile":{"type":"RuntimeDefault"}}` | Pod security context for every pod running the Appwrite image. UID/GID 82 is `www-data`, which owns `/storage` in the image. |
 | serviceAccount.annotations | object | `{}` | Annotations for the ServiceAccount. |

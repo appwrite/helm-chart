@@ -47,8 +47,6 @@ annotations:
       image: docker.io/appwrite/appwrite:2.8.0
     - name: appwrite-worker-executions
       image: docker.io/appwrite/appwrite:2.8.0-worker-executions
-    - name: appwrite-worker-functions
-      image: docker.io/appwrite/appwrite:2.8.0-worker-functions
     - name: appwrite-worker-mails
       image: docker.io/appwrite/appwrite:2.8.0-worker-mails
     - name: autogravity

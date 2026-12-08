@@ -20,7 +20,7 @@ tests:
           value: [php, app/worker.php, all]
       - contains:
           path: spec.template.spec.containers[0].env
-          content: {name: _APP_WORKER_MAX_COROUTINES, value: "67"}
+          content: {name: _APP_WORKER_MAX_COROUTINES, value: "75"}
       - contains:
           path: spec.template.spec.containers[0].env
           content: {name: _APP_WORKERS_NUM, value: "1"}
@@ -40,40 +40,36 @@ tests:
           path: spec.template.spec.containers[0].volumeMounts
           content: {name: storage, mountPath: /storage/videos, subPath: videos}
 
-  - it: runs the functions, mails and executions workers from their own images
+  - it: runs the mails and executions workers from their own images
     template: templates/workers/deployment.yaml
     set:
       global.imageRegistry: registry.example.com
       image.digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
     asserts:
       - hasDocuments:
-          count: 4
+          count: 3
       - equal:
           path: spec.template.spec.containers[0].image
           value: registry.example.com/appwrite/appwrite:2.8.0-worker-executions
         documentIndex: 1
       - equal:
           path: spec.template.spec.containers[0].image
-          value: registry.example.com/appwrite/appwrite:2.8.0-worker-functions
-        documentIndex: 2
-      - equal:
-          path: spec.template.spec.containers[0].image
           value: registry.example.com/appwrite/appwrite:2.8.0-worker-mails
-        documentIndex: 3
+        documentIndex: 2
       - notExists:
           path: spec.template.spec.containers[0].command
-        documentIndex: 3
+        documentIndex: 2
       - notExists:
           path: spec.template.spec.initContainers
-        documentIndex: 3
+        documentIndex: 2
       - contains:
           path: spec.template.spec.containers[0].env
           content: {name: _APP_WORKER_MAX_COROUTINES, value: "6"}
-        documentIndex: 3
+        documentIndex: 2
       - notContains:
           path: spec.template.spec.containers[0].env
           content: {name: _APP_WORKERS_NUM, value: "1"}
-        documentIndex: 3
+        documentIndex: 2
 
   - it: inherits worker-wide settings
     template: templates/workers/deployment.yaml
@@ -245,10 +241,10 @@ tests:
           maxCoroutines: 12
     asserts:
       # The two groups; alerts, maintenance and videos, which no group lists,
-      # on their own; and the executions, functions and mails workers, which
-      # run their own images and leave the group that lists mails.
+      # on their own; and the executions and mails workers, which run their
+      # own images and leave the group that lists mails.
       - hasDocuments:
-          count: 8
+          count: 7
       - equal:
           path: spec.template.spec.containers[0].command
           value: [php, app/worker.php, "databases,deletes,certificates"]
@@ -288,7 +284,7 @@ tests:
       - equal:
           path: metadata.name
           value: aw-appwrite-worker-mails
-        documentIndex: 7
+        documentIndex: 6
 
   - it: runs maintenance in the group that lists it
     template: templates/workers/deployment.yaml
@@ -301,7 +297,7 @@ tests:
           queues: [stats-usage, stats-resources]
     asserts:
       - hasDocuments:
-          count: 7
+          count: 6
       - equal:
           path: spec.template.spec.containers[0].command
           value: [php, app/worker.php, "databases,deletes,maintenance,certificates"]

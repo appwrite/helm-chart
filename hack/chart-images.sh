@@ -18,7 +18,7 @@ images=$(yq -r '
   . as $values
   | [.. | select(tag == "!!map" and has("registry") and has("repository") and has("tag"))
       | {"name": (path | map(select(. != "builtin")) | select(length > 1) | (select(.[-2] == "metrics") | .[-3] + "-exporter") // .[-2]) // "appwrite", "ref": (.registry + "/" + .repository + ":" + (.tag // ""))}]
-  + (["executions", "functions", "mails"] | map({"name": "appwrite-worker-" + ., "ref": $values.image.registry + "/" + $values.image.repository + ":" + ($values.image.tag // "") + "-worker-" + .}))
+  + (["executions", "mails"] | map({"name": "appwrite-worker-" + ., "ref": $values.image.registry + "/" + $values.image.repository + ":" + ($values.image.tag // "") + "-worker-" + .}))
   | sort_by(.name) | .[] | "- name: " + .name + "\n  image: " + .ref' "$CHART/values.yaml" \
   | sed -e "s/:\$/:$app_version/" -e "s/:-worker-/:$app_version-worker-/")
 

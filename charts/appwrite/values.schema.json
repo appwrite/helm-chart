@@ -3110,7 +3110,7 @@
           "type": "string"
         },
         "tag": {
-          "description": "Image tag. Defaults to the chart appVersion. The functions, mails and executions workers run `<tag>-worker-<name>` from the same repository.",
+          "description": "Image tag. Defaults to the chart appVersion. The mails and executions workers run `<tag>-worker-<name>` from the same repository.",
           "type": "string"
         }
       },
@@ -5550,11 +5550,11 @@
                   "additionalProperties": false
                 },
                 "enabled": {
-                  "description": "Consume the `functions` queue. Function executions (needs the executor, see `compute`). Runs the `<tag>-worker-functions` image in every mode.",
+                  "description": "Consume the `functions` queue. Function executions (needs the executor, see `compute`).",
                   "type": "boolean"
                 },
                 "maxCoroutines": {
-                  "description": "Concurrent executions (`_APP_WORKER_MAX_COROUTINES`).",
+                  "description": "Concurrent jobs per process (`_APP_WORKER_MAX_COROUTINES`).",
                   "type": "integer",
                   "minimum": 1
                 },

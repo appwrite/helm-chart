@@ -51,8 +51,8 @@ image:
   registry: docker.io
   # -- Image repository.
   repository: appwrite/appwrite
-  # -- Image tag. Defaults to the chart appVersion. The functions, mails and
-  # executions workers run `<tag>-worker-<name>` from the same repository.
+  # -- Image tag. Defaults to the chart appVersion. The mails and executions
+  # workers run `<tag>-worker-<name>` from the same repository.
   tag: ""
   # -- Image digest (`sha256:...`). When set it pins the image and the tag is
   # informational. It doesn't apply to the `<tag>-worker-<name>` images.
@@ -1448,7 +1448,7 @@ workers:
     # -- Coroutine budget used to size connection pools (`_APP_WORKER_MAX_COROUTINES`).
     # The default is the sum of every queue's concurrency in Appwrite's own
     # combined worker.
-    maxCoroutines: 67 # @schema minimum: 1
+    maxCoroutines: 75 # @schema minimum: 1
     # -- CPUs Appwrite sizes its connection pools for (`_APP_CPU_NUM`). Derived from resources when empty.
     cpuNum: "" # @schema type: [string, integer]
     # -- Resource requests and limits.
@@ -1460,8 +1460,8 @@ workers:
         memory: 2Gi
   # Per-queue Deployments, used when `mode` is `separate`. Scheduling,
   # security and extra settings come from the `workers` keys below. The
-  # `functions`, `mails` and `executions` queues have worker images of their
-  # own: their Deployments run in every mode, and groups leave them out.
+  # `mails` and `executions` queues have worker images of their own: their
+  # Deployments run in every mode, and groups leave them out.
   queues:
     statsUsage:
       # -- Consume the `stats-usage` queue. Usage statistics written to ClickHouse after every request.
@@ -1646,12 +1646,11 @@ workers:
         # -- Target average CPU utilisation, in percent.
         targetCPUUtilizationPercentage: 75
     functions:
-      # -- Consume the `functions` queue. Function executions (needs the
-      # executor, see `compute`). Runs the `<tag>-worker-functions` image in every mode.
+      # -- Consume the `functions` queue. Function executions (needs the executor, see `compute`).
       enabled: true
       # -- Replicas.
       replicaCount: 1 # @schema minimum: 0
-      # -- Concurrent executions (`_APP_WORKER_MAX_COROUTINES`).
+      # -- Concurrent jobs per process (`_APP_WORKER_MAX_COROUTINES`).
       maxCoroutines: 8 # @schema minimum: 1
       # -- Resource requests and limits. Empty inherits `workers.resources`.
       resources: {}

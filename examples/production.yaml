@@ -132,7 +132,7 @@ workers:
       queues: [stats-usage, stats-resources]
       replicaCount: 2
     compute:
-      queues: [builds, jobs, screenshots, videos]
+      queues: [builds, jobs, functions, screenshots, videos]
 
 ingress:
   enabled: true

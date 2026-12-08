@@ -19,7 +19,7 @@ Then read the logs of the component involved:
 | Realtime | `kubectl -n appwrite logs deploy/appwrite-realtime` |
 | Workers, `workers.mode: combined` (default) | `kubectl -n appwrite logs deploy/appwrite-worker` |
 | Workers, `separate` | `deploy/appwrite-worker-<queue>`, e.g. `appwrite-worker-webhooks`, `appwrite-worker-stats-usage` |
-| Functions, mails and execution logs, every mode | `deploy/appwrite-worker-functions`, `deploy/appwrite-worker-mails`, `deploy/appwrite-worker-executions` |
+| Mails and execution logs, every mode | `deploy/appwrite-worker-mails`, `deploy/appwrite-worker-executions` |
 | Workers, `grouped` | `deploy/appwrite-worker-<group>`, and `appwrite-worker-maintenance` when no group lists `maintenance` |
 | Scheduler | `deploy/appwrite-scheduler`; with `tasks.scheduler.mode: separate`, `appwrite-scheduler-functions`, `-executions`, `-messages`, `-maintenance` |
 | Maintenance, interval tasks | `deploy/appwrite-maintenance`, `deploy/appwrite-interval` |
