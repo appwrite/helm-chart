@@ -15,7 +15,7 @@ annotation in `charts/appwrite/Chart.yaml`.
 
 ### Changed
 
-- Console 1.2.400-self-hosted and executor 1.3.10, the versions Appwrite 2.8.0 ships with.
+- Console 1.2.401-self-hosted and executor 1.3.10, the versions Appwrite 2.8.0 ships with.
 - `workers.combined.maxCoroutines` defaults to 75 and `workers.queues.mails.maxCoroutines` to 6, following the queues Appwrite 2.8.0 runs in each worker.
 - `files/env-defaults.yaml` regenerated from Appwrite 2.8.0: FCM push, the certificates provider, realtime boot timeout, storage cache, compute streaming, video and rendition retention settings, and `_APP_REVIEWS_AI_KEY` with `_APP_REVIEWS_AI_BASE_URL` in place of `_APP_REVIEWS_AI_GATEWAY_KEY`.
 

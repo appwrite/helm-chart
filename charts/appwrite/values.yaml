@@ -1198,7 +1198,7 @@ console:
     # -- Image repository.
     repository: appwrite/new
     # -- Image tag. Pinned independently from appVersion so Console security updates can ship separately.
-    tag: 1.2.400-self-hosted
+    tag: 1.2.401-self-hosted
     # -- Image digest.
     digest: ""
     # -- Image pull policy.
