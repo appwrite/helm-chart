@@ -3090,7 +3090,7 @@
         "digest": {
           "type": "string",
           "pattern": "^$|^sha256:[a-f0-9]{64}$",
-          "description": "Image digest (`sha256:...`). When set it pins the image and the tag is informational."
+          "description": "Image digest (`sha256:...`). When set it pins the image and the tag is informational. It doesn't apply to the `<tag>-worker-<name>` images."
         },
         "pullPolicy": {
           "description": "Image pull policy.",
@@ -3110,7 +3110,7 @@
           "type": "string"
         },
         "tag": {
-          "description": "Image tag. Defaults to the chart appVersion.",
+          "description": "Image tag. Defaults to the chart appVersion. The functions, mails and executions workers run `<tag>-worker-<name>` from the same repository.",
           "type": "string"
         }
       },
@@ -5477,11 +5477,11 @@
                   "additionalProperties": false
                 },
                 "enabled": {
-                  "description": "Consume the `executions` queue. Execution logs.",
+                  "description": "Consume the `executions` queue. Writes execution logs to ClickHouse in batches. Runs the `<tag>-worker-executions` image in every mode.",
                   "type": "boolean"
                 },
                 "maxCoroutines": {
-                  "description": "Concurrent jobs per process (`_APP_WORKER_MAX_COROUTINES`).",
+                  "description": "Concurrent jobs (`_APP_WORKER_MAX_COROUTINES`). The executions worker batches its writes and doesn't read it.",
                   "type": "integer",
                   "minimum": 1
                 },
@@ -5550,11 +5550,11 @@
                   "additionalProperties": false
                 },
                 "enabled": {
-                  "description": "Consume the `functions` queue. Function executions (needs the executor, see `compute`).",
+                  "description": "Consume the `functions` queue. Function executions (needs the executor, see `compute`). Runs the `<tag>-worker-functions` image in every mode.",
                   "type": "boolean"
                 },
                 "maxCoroutines": {
-                  "description": "Concurrent jobs per process (`_APP_WORKER_MAX_COROUTINES`).",
+                  "description": "Concurrent executions (`_APP_WORKER_MAX_COROUTINES`).",
                   "type": "integer",
                   "minimum": 1
                 },
@@ -5696,11 +5696,11 @@
                   "additionalProperties": false
                 },
                 "enabled": {
-                  "description": "Consume the `mails` queue. Emails.",
+                  "description": "Consume the `mails` queue. Emails. Runs the `<tag>-worker-mails` image in every mode.",
                   "type": "boolean"
                 },
                 "maxCoroutines": {
-                  "description": "Concurrent jobs per process (`_APP_WORKER_MAX_COROUTINES`).",
+                  "description": "Concurrent deliveries (`_APP_WORKER_MAX_COROUTINES`).",
                   "type": "integer",
                   "minimum": 1
                 },
@@ -6187,6 +6187,79 @@
                 },
                 "enabled": {
                   "description": "Consume the `stats-usage` queue. Usage statistics written to ClickHouse after every request.",
+                  "type": "boolean"
+                },
+                "maxCoroutines": {
+                  "description": "Concurrent jobs per process (`_APP_WORKER_MAX_COROUTINES`).",
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "replicaCount": {
+                  "description": "Replicas.",
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "resources": {
+                  "type": "object",
+                  "properties": {
+                    "requests": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": [
+                          "string",
+                          "number"
+                        ]
+                      }
+                    },
+                    "limits": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": [
+                          "string",
+                          "number"
+                        ]
+                      }
+                    },
+                    "claims": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Resource requests and limits. Empty inherits `workers.resources`."
+                }
+              },
+              "additionalProperties": false
+            },
+            "videos": {
+              "type": "object",
+              "properties": {
+                "autoscaling": {
+                  "type": "object",
+                  "properties": {
+                    "enabled": {
+                      "description": "Create a HorizontalPodAutoscaler.",
+                      "type": "boolean"
+                    },
+                    "maxReplicas": {
+                      "description": "Maximum replicas.",
+                      "type": "integer"
+                    },
+                    "minReplicas": {
+                      "description": "Minimum replicas.",
+                      "type": "integer"
+                    },
+                    "targetCPUUtilizationPercentage": {
+                      "description": "Target average CPU utilisation, in percent.",
+                      "type": "integer"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "enabled": {
+                  "description": "Consume the `videos` queue. Video transcoding with ffmpeg, which is CPU-bound: scale replicas, not concurrency.",
                   "type": "boolean"
                 },
                 "maxCoroutines": {

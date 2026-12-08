@@ -35,7 +35,8 @@ flowchart LR
 | `api` | `appwrite/appwrite` | `php app/http.php` | 8080 | Horizontally (HPA) | REST and GraphQL API. Also proxies function, site and custom-domain traffic, and serves ACME challenges. |
 | `console` | `appwrite/new` | image default | 3000 | Horizontally (HPA) | The web console, a separate Bun app. |
 | `realtime` | `appwrite/appwrite` | `php app/realtime.php` | 8080 | Horizontally (HPA) | WebSocket server for `/v1/realtime`. One Swoole worker process per pod by default (`realtime.processes`). |
-| `worker` | `appwrite/appwrite` | `php app/worker.php all` | none | See [worker topologies](#worker-topologies) | Consumes every queue: database changes, deletes, mails, webhooks, certificates, usage, builds and more. |
+| `worker` | `appwrite/appwrite` | `php app/worker.php all` | none | See [worker topologies](#worker-topologies) | Consumes every queue but the three below: database changes, deletes, webhooks, certificates, usage, builds, videos and more. |
+| `worker-functions`, `worker-mails`, `worker-executions` | `appwrite/appwrite:<tag>-worker-<name>` | image default | none | Horizontally (`workers.queues.<queue>`) | Appwrite's own binaries for the `functions`, `mails` and `executions` queues: run functions on the executor, send email, write execution logs to ClickHouse. One Deployment each in every worker mode. |
 | `scheduler` | `appwrite/appwrite` | `php app/cli.php schedule` | none | **One replica** | Enqueues scheduled function executions and messages, and counts project resources. |
 | `maintenance` | `appwrite/appwrite` | `php app/cli.php maintenance` | none | **One replica** | Periodic cleanup and certificate renewals. |
 | `interval` | `appwrite/appwrite` | `php app/cli.php interval` | none | **One replica** | Verifies custom domains and queues their certificates. |
@@ -65,8 +66,10 @@ exactly one of each and recreates (rather than rolls) them on updates.
 
 ## Worker topologies
 
-Appwrite's work happens on 16 Redis queues. `workers.mode` decides how they're
-spread over Deployments:
+Appwrite's work happens on 18 Redis queues. `functions`, `mails` and
+`executions` always run in Deployments of their own, from the images Appwrite
+builds for them; groups that list them leave them out. `workers.mode` decides
+how the other 15 are spread over Deployments:
 
 | Mode | Deployments | When to use |
 | --- | --- | --- |
@@ -79,12 +82,12 @@ workers:
   mode: grouped
   groups:
     core:
-      queues: [databases, deletes, maintenance, mails, messaging, notifications, certificates, migrations, webhooks]
+      queues: [databases, deletes, maintenance, messaging, notifications, certificates, migrations, webhooks]
     usage:
       queues: [stats-usage, stats-resources]
       replicaCount: 2
     compute:
-      queues: [builds, jobs, functions, executions, screenshots]
+      queues: [builds, jobs, screenshots, videos]
 ```
 
 The `databases` queue applies schema changes in order and must have exactly
@@ -104,12 +107,14 @@ Deployment, as Appwrite's compose files do:
 
 | Mode | `_APP_WORKER_MAX_COROUTINES` | Override |
 | --- | --- | --- |
-| `combined` | 79, the sum of every queue's concurrency | `workers.combined.maxCoroutines` |
-| `separate` | the queue's own concurrency: 8 for most queues, 1 for `databases`, `maintenance`, `mails`, `messaging`, `migrations`, `notifications` and `stats-resources` | `workers.queues.<queue>.maxCoroutines` |
+| `combined` | 67, the sum of every queue's concurrency | `workers.combined.maxCoroutines` |
+| `separate` | the queue's own concurrency: 8 for most queues, 1 for `databases`, `maintenance`, `messaging`, `migrations`, `notifications`, `stats-resources` and `videos`, 6 for `mails` | `workers.queues.<queue>.maxCoroutines` |
 | `grouped` | the sum of its queues' concurrency | `workers.groups.<group>.maxCoroutines` |
 
 Only workers whose queues touch files mount the `/storage` volume: deletes,
-builds, jobs, screenshots, certificates, messaging and migrations. That keeps
+builds, jobs, screenshots, certificates, messaging, migrations and videos.
+Those also get a per-pod `/storage/videos-tmp` emptyDir, where the videos
+worker downloads sources and runs ffmpeg. That keeps
 the ReadWriteOnce co-location to the pods that need it.
 
 The `maintenance` queue (Appwrite 2.6 and later) cleans up projects nobody

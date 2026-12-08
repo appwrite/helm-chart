@@ -8,6 +8,17 @@ annotation in `charts/appwrite/Chart.yaml`.
 
 ## [Unreleased]
 
+### Added
+
+- Appwrite 2.8.0 (`appVersion`). It moves the `functions`, `mails` and `executions` queues to workers of their own, built as separate images (`appwrite/appwrite:<tag>-worker-functions`, `-worker-mails`, `-worker-executions`), and the PHP worker no longer consumes them. The chart runs each as a Deployment of its own in every `workers.mode`, configured by `workers.queues.<queue>`; groups that list them leave them out, so existing `workers.groups` keep rendering. `image.digest` pins only the main image.
+- The `videos` queue (video transcoding), consumed by the combined worker, as `workers.queues.videos` in `separate` mode, and on its own in `grouped` mode unless a group lists it. Pods that mount `/storage` also mount `/storage/videos` on the shared volume and a per-pod `/storage/videos-tmp` emptyDir for ffmpeg.
+
+### Changed
+
+- Console 1.2.400-self-hosted and executor 1.3.10, the versions Appwrite 2.8.0 ships with.
+- `workers.combined.maxCoroutines` defaults to 67 and `workers.queues.mails.maxCoroutines` to 6, following the queues Appwrite 2.8.0 runs in each worker.
+- `files/env-defaults.yaml` regenerated from Appwrite 2.8.0: FCM push, the certificates provider, realtime boot timeout, storage cache, compute streaming, video and rendition retention settings, and `_APP_REVIEWS_AI_KEY` with `_APP_REVIEWS_AI_BASE_URL` in place of `_APP_REVIEWS_AI_GATEWAY_KEY`.
+
 ## [2.3.8] - 2026-12-07
 
 ClickHouse 26.8.57, Docker 29.10.1-dind and redis_exporter v1.99.0.

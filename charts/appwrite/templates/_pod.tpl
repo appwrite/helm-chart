@@ -127,10 +127,11 @@ Usage: include "appwrite.secret.checksum" (dict "root" $ "keys" (list "redis-pas
 {{/*
 Paths under /storage that live on the shared volume. /storage/cache is a
 per-pod emptyDir: cached files are only served when the database knows about
-them, so a pod-local cache is safe.
+them, so a pod-local cache is safe. So is /storage/videos-tmp, the scratch
+directory the videos worker downloads sources and runs ffmpeg in for one job.
 */}}
 {{- define "appwrite.storage.paths" -}}
-uploads,imports,config,certificates,functions,sites,builds
+uploads,imports,config,certificates,functions,sites,builds,videos
 {{- end }}
 
 {{/*
@@ -145,6 +146,8 @@ Usage: include "appwrite.volumes" (dict "root" $ "storage" true "certbot" true)
 - name: cache
   emptyDir: {}
 {{- if .storage }}
+- name: videos-tmp
+  emptyDir: {}
 - name: storage
   {{- if .root.Values.storage.volume.enabled }}
   persistentVolumeClaim:
@@ -175,6 +178,8 @@ Usage: include "appwrite.volumeMounts" (dict "root" $ "storage" true "certbot" t
 - name: cache
   mountPath: /storage/cache
 {{- if .storage }}
+- name: videos-tmp
+  mountPath: /storage/videos-tmp
 {{- range (include "appwrite.storage.paths" .root | splitList ",") }}
 - name: storage
   mountPath: /storage/{{ . }}

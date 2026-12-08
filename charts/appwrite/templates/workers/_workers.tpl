@@ -1,9 +1,11 @@
 {{/*
-Queues Appwrite's worker consumes, keyed by their values.yaml name, with the
+Queues Appwrite's workers consume, keyed by their values.yaml name, with the
 concurrency Appwrite uses for each (app/config/workers.php) and the storage
 they need. In grouped mode, a queue marked optional that no group lists gets
 a Deployment of its own, so groups written before Appwrite added it still
-render.
+render. A queue marked binary has a worker image of its own
+(`<tag>-worker-<name>`) and always runs in its own Deployment, in every mode;
+groups may still list it, and the chart leaves it out of them.
 */}}
 {{- define "appwrite.workers.catalog" -}}
 statsUsage: {name: stats-usage, coroutines: 8}
@@ -16,13 +18,14 @@ builds: {name: builds, coroutines: 8, storage: true}
 jobs: {name: jobs, coroutines: 8, storage: true}
 screenshots: {name: screenshots, coroutines: 4, storage: true}
 certificates: {name: certificates, coroutines: 8, storage: true, certbot: true}
-executions: {name: executions, coroutines: 8}
-functions: {name: functions, coroutines: 8}
-mails: {name: mails, coroutines: 1}
+executions: {name: executions, coroutines: 8, binary: true}
+functions: {name: functions, coroutines: 8, binary: true}
+mails: {name: mails, coroutines: 6, binary: true}
 notifications: {name: notifications, coroutines: 1}
 alerts: {name: alerts, coroutines: 8, optional: true}
 messaging: {name: messaging, coroutines: 1, storage: true}
 migrations: {name: migrations, coroutines: 1, storage: true}
+videos: {name: videos, coroutines: 1, storage: true, optional: true}
 {{- end }}
 
 {{/*
@@ -33,6 +36,7 @@ Worker Deployments to render, as a YAML list. Each item has:
   storage     mounts /storage
   certbot     mounts writable certbot directories
   singleton   consumes the databases queue: one replica, recreated on update
+  binary      runs the queue's own worker image instead of `php app/worker.php`
 */}}
 {{- define "appwrite.workers.deployments" -}}
 {{- $w := .Values.workers }}
@@ -42,12 +46,14 @@ Worker Deployments to render, as a YAML list. Each item has:
 {{- $_ := set $byName $q.name (merge (dict "key" $key) $q) }}
 {{- end }}
 {{- $out := list }}
+{{- $binaries := list }}
+{{- range $catalog }}{{ if .binary }}{{ $binaries = append $binaries .name }}{{ end }}{{ end }}
 {{- if eq $w.mode "combined" }}
 {{- $out = append $out (dict "component" "worker" "queues" (list "all") "values" $w.combined "storage" true "certbot" true "singleton" true) }}
 {{- else if eq $w.mode "separate" }}
 {{- range $key, $q := $catalog }}
 {{- $v := get $w.queues $key | default dict }}
-{{- if $v.enabled }}
+{{- if and $v.enabled (not $q.binary) }}
 {{- $values := deepCopy $v }}
 {{- $_ := set $values "resources" ($v.resources | default $w.resources) }}
 {{- $out = append $out (dict "component" (printf "worker-%s" $q.name) "queues" (list $q.name) "values" $values "storage" ($q.storage | default false) "certbot" ($q.certbot | default false) "singleton" (eq $key "databases")) }}
@@ -56,6 +62,10 @@ Worker Deployments to render, as a YAML list. Each item has:
 {{- else if eq $w.mode "grouped" }}
 {{- range $group, $g := $w.groups }}
 {{- $g = merge (dict "queues" list) $g }}
+{{- $queues := list }}
+{{- range $g.queues }}{{ if not (has . $binaries) }}{{ $queues = append $queues . }}{{ end }}{{ end }}
+{{- if $queues }}
+{{- $_ := set $g "queues" $queues }}
 {{- $storage := false }}
 {{- $certbot := false }}
 {{- $coroutines := 0 }}
@@ -76,13 +86,22 @@ Worker Deployments to render, as a YAML list. Each item has:
 {{- end }}
 {{- $out = append $out (dict "component" (printf "worker-%s" $group) "queues" $g.queues "values" $values "storage" $storage "certbot" $certbot "singleton" (has "databases" $g.queues)) }}
 {{- end }}
+{{- end }}
 {{- $grouped := list }}
 {{- range $w.groups }}{{ $grouped = concat $grouped (.queues | default list) }}{{ end }}
 {{- range $key, $q := $catalog }}
-{{- if and $q.optional (not (has $q.name $grouped)) }}
+{{- if and $q.optional (not $q.binary) (not (has $q.name $grouped)) }}
 {{- $values := dict "replicaCount" 1 "processes" 1 "maxCoroutines" $q.coroutines "resources" $w.resources }}
 {{- $out = append $out (dict "component" (printf "worker-%s" $q.name) "queues" (list $q.name) "values" $values "storage" ($q.storage | default false) "certbot" ($q.certbot | default false) "singleton" false) }}
 {{- end }}
+{{- end }}
+{{- end }}
+{{- range $key, $q := $catalog }}
+{{- $v := get $w.queues $key | default dict }}
+{{- if and $q.binary $v.enabled }}
+{{- $values := deepCopy $v }}
+{{- $_ := set $values "resources" ($v.resources | default $w.resources) }}
+{{- $out = append $out (dict "component" (printf "worker-%s" $q.name) "queues" (list $q.name) "values" $values "storage" false "certbot" false "singleton" false "binary" true) }}
 {{- end }}
 {{- end }}
 {{- toYaml $out }}

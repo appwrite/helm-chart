@@ -145,6 +145,18 @@ Appwrite image reference.
 {{- end }}
 
 {{/*
+Image of a worker Appwrite ships as its own binary: the Appwrite image's
+repository, tagged `<tag>-worker-<name>`. `image.digest` pins only the
+Appwrite image, so it isn't applied here.
+Usage: include "appwrite.workerImage" (dict "root" $ "worker" "mails")
+*/}}
+{{- define "appwrite.workerImage" -}}
+{{- $image := omit .root.Values.image "digest" }}
+{{- $tag := printf "%s-worker-%s" (include "appwrite.version" .root) .worker }}
+{{- include "appwrite.image" (dict "root" .root "image" (merge (dict "tag" $tag) $image)) }}
+{{- end }}
+
+{{/*
 imagePullSecrets block for a pod spec.
 */}}
 {{- define "appwrite.imagePullSecrets" -}}

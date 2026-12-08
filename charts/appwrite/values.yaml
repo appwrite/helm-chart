@@ -51,9 +51,11 @@ image:
   registry: docker.io
   # -- Image repository.
   repository: appwrite/appwrite
-  # -- Image tag. Defaults to the chart appVersion.
+  # -- Image tag. Defaults to the chart appVersion. The functions, mails and
+  # executions workers run `<tag>-worker-<name>` from the same repository.
   tag: ""
-  # -- Image digest (`sha256:...`). When set it pins the image and the tag is informational.
+  # -- Image digest (`sha256:...`). When set it pins the image and the tag is
+  # informational. It doesn't apply to the `<tag>-worker-<name>` images.
   digest: ""
   # -- Image pull policy.
   pullPolicy: IfNotPresent # @schema enum: [Always, IfNotPresent, Never]
@@ -858,7 +860,7 @@ compute:
       # -- Image repository.
       repository: openruntimes/executor
       # -- Image tag.
-      tag: 1.3.9
+      tag: 1.3.10
       # -- Image digest.
       digest: ""
     dind:
@@ -1196,7 +1198,7 @@ console:
     # -- Image repository.
     repository: appwrite/new
     # -- Image tag. Pinned independently from appVersion so Console security updates can ship separately.
-    tag: 1.2.181-self-hosted
+    tag: 1.2.400-self-hosted
     # -- Image digest.
     digest: ""
     # -- Image pull policy.
@@ -1446,7 +1448,7 @@ workers:
     # -- Coroutine budget used to size connection pools (`_APP_WORKER_MAX_COROUTINES`).
     # The default is the sum of every queue's concurrency in Appwrite's own
     # combined worker.
-    maxCoroutines: 83 # @schema minimum: 1
+    maxCoroutines: 67 # @schema minimum: 1
     # -- CPUs Appwrite sizes its connection pools for (`_APP_CPU_NUM`). Derived from resources when empty.
     cpuNum: "" # @schema type: [string, integer]
     # -- Resource requests and limits.
@@ -1457,7 +1459,9 @@ workers:
       limits:
         memory: 2Gi
   # Per-queue Deployments, used when `mode` is `separate`. Scheduling,
-  # security and extra settings come from the `workers` keys below.
+  # security and extra settings come from the `workers` keys below. The
+  # `functions`, `mails` and `executions` queues have worker images of their
+  # own: their Deployments run in every mode, and groups leave them out.
   queues:
     statsUsage:
       # -- Consume the `stats-usage` queue. Usage statistics written to ClickHouse after every request.
@@ -1622,11 +1626,13 @@ workers:
         # -- Target average CPU utilisation, in percent.
         targetCPUUtilizationPercentage: 75
     executions:
-      # -- Consume the `executions` queue. Execution logs.
+      # -- Consume the `executions` queue. Writes execution logs to ClickHouse
+      # in batches. Runs the `<tag>-worker-executions` image in every mode.
       enabled: true
       # -- Replicas.
       replicaCount: 1 # @schema minimum: 0
-      # -- Concurrent jobs per process (`_APP_WORKER_MAX_COROUTINES`).
+      # -- Concurrent jobs (`_APP_WORKER_MAX_COROUTINES`). The executions
+      # worker batches its writes and doesn't read it.
       maxCoroutines: 8 # @schema minimum: 1
       # -- Resource requests and limits. Empty inherits `workers.resources`.
       resources: {}
@@ -1640,11 +1646,12 @@ workers:
         # -- Target average CPU utilisation, in percent.
         targetCPUUtilizationPercentage: 75
     functions:
-      # -- Consume the `functions` queue. Function executions (needs the executor, see `compute`).
+      # -- Consume the `functions` queue. Function executions (needs the
+      # executor, see `compute`). Runs the `<tag>-worker-functions` image in every mode.
       enabled: true
       # -- Replicas.
       replicaCount: 1 # @schema minimum: 0
-      # -- Concurrent jobs per process (`_APP_WORKER_MAX_COROUTINES`).
+      # -- Concurrent executions (`_APP_WORKER_MAX_COROUTINES`).
       maxCoroutines: 8 # @schema minimum: 1
       # -- Resource requests and limits. Empty inherits `workers.resources`.
       resources: {}
@@ -1658,12 +1665,13 @@ workers:
         # -- Target average CPU utilisation, in percent.
         targetCPUUtilizationPercentage: 75
     mails:
-      # -- Consume the `mails` queue. Emails.
+      # -- Consume the `mails` queue. Emails. Runs the `<tag>-worker-mails`
+      # image in every mode.
       enabled: true
       # -- Replicas.
       replicaCount: 1 # @schema minimum: 0
-      # -- Concurrent jobs per process (`_APP_WORKER_MAX_COROUTINES`).
-      maxCoroutines: 1 # @schema minimum: 1
+      # -- Concurrent deliveries (`_APP_WORKER_MAX_COROUTINES`).
+      maxCoroutines: 6 # @schema minimum: 1
       # -- Resource requests and limits. Empty inherits `workers.resources`.
       resources: {}
       autoscaling:
@@ -1731,6 +1739,25 @@ workers:
         targetCPUUtilizationPercentage: 75
     migrations:
       # -- Consume the `migrations` queue. Imports from other Appwrite instances and providers.
+      enabled: true
+      # -- Replicas.
+      replicaCount: 1 # @schema minimum: 0
+      # -- Concurrent jobs per process (`_APP_WORKER_MAX_COROUTINES`).
+      maxCoroutines: 1 # @schema minimum: 1
+      # -- Resource requests and limits. Empty inherits `workers.resources`.
+      resources: {}
+      autoscaling:
+        # -- Create a HorizontalPodAutoscaler.
+        enabled: false
+        # -- Minimum replicas.
+        minReplicas: 1
+        # -- Maximum replicas.
+        maxReplicas: 5
+        # -- Target average CPU utilisation, in percent.
+        targetCPUUtilizationPercentage: 75
+    videos:
+      # -- Consume the `videos` queue. Video transcoding with ffmpeg, which is
+      # CPU-bound: scale replicas, not concurrency.
       enabled: true
       # -- Replicas.
       replicaCount: 1 # @schema minimum: 0

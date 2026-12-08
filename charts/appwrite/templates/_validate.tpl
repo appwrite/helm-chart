@@ -86,7 +86,7 @@ configmap-env.yaml so it also runs under `helm template`.
 {{- end }}
 {{- $missing := list }}
 {{- range $catalog }}
-{{- if not (or .optional (hasKey $seen .name)) }}{{ $missing = append $missing .name }}{{ end }}
+{{- if not (or .optional .binary (hasKey $seen .name)) }}{{ $missing = append $missing .name }}{{ end }}
 {{- end }}
 {{- if and $v.workers.groups $missing }}
 {{- $errors = append $errors (printf "workers.groups: no group consumes %s; every queue needs exactly one group, or its jobs pile up in Redis." (join ", " (sortAlpha $missing))) }}

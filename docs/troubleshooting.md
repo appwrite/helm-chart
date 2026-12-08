@@ -18,7 +18,8 @@ Then read the logs of the component involved:
 | API | `kubectl -n appwrite logs deploy/appwrite-api` |
 | Realtime | `kubectl -n appwrite logs deploy/appwrite-realtime` |
 | Workers, `workers.mode: combined` (default) | `kubectl -n appwrite logs deploy/appwrite-worker` |
-| Workers, `separate` | `deploy/appwrite-worker-<queue>`, e.g. `appwrite-worker-mails`, `appwrite-worker-stats-usage` |
+| Workers, `separate` | `deploy/appwrite-worker-<queue>`, e.g. `appwrite-worker-webhooks`, `appwrite-worker-stats-usage` |
+| Functions, mails and execution logs, every mode | `deploy/appwrite-worker-functions`, `deploy/appwrite-worker-mails`, `deploy/appwrite-worker-executions` |
 | Workers, `grouped` | `deploy/appwrite-worker-<group>`, and `appwrite-worker-maintenance` when no group lists `maintenance` |
 | Scheduler | `deploy/appwrite-scheduler`; with `tasks.scheduler.mode: separate`, `appwrite-scheduler-functions`, `-executions`, `-messages`, `-maintenance` |
 | Maintenance, interval tasks | `deploy/appwrite-maintenance`, `deploy/appwrite-interval` |
@@ -229,7 +230,7 @@ creates the bucket when it starts.
 
 ### Emails don't arrive
 
-The worker that consumes the `mails` queue logs the SMTP error, and most
+`deploy/appwrite-worker-mails` logs the SMTP error, and most
 providers reject senders on domains you haven't verified
 ([integrations.md](integrations.md#email-smtp)).
 

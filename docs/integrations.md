@@ -141,14 +141,10 @@ password*. When nothing arrives, the log of the worker that sends mail says
 why:
 
 ```console
-kubectl -n appwrite logs deploy/appwrite-worker | grep -i mail
+kubectl -n appwrite logs deploy/appwrite-worker-mails
 ```
 
-| `workers.mode` | Deployment that sends mail |
-| --- | --- |
-| `combined` (default) | `appwrite-worker` |
-| `separate` | `appwrite-worker-mails` |
-| `grouped` | `appwrite-worker-<group>`, for the group that lists `mails` |
+`appwrite-worker-mails` sends mail in every `workers.mode`.
 
 `Skipped mail processing. No SMTP configuration has been set.` means
 `smtp.host` is empty and the project has no SMTP server of its own.
