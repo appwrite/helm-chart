@@ -19,6 +19,10 @@ annotation in `charts/appwrite/Chart.yaml`.
 - `workers.combined.maxCoroutines` defaults to 75 and `workers.queues.mails.maxCoroutines` to 6, following the queues Appwrite 2.8.0 runs in each worker.
 - `files/env-defaults.yaml` regenerated from Appwrite 2.8.0: FCM push, the certificates provider, realtime boot timeout, storage cache, compute streaming, video and rendition retention settings, and `_APP_REVIEWS_AI_KEY` with `_APP_REVIEWS_AI_BASE_URL` in place of `_APP_REVIEWS_AI_GATEWAY_KEY`.
 
+### Security
+
+- `appwrite/geo` 0.3.13, a rebuild with no code changes that picks up sqlite-libs 3.54.1-r0, which clears the high CVE-2026-119373, CVE-2026-119374 and CVE-2026-119379 findings in 3.53.4-r0.
+
 ## [2.3.8] - 2026-12-07
 
 ClickHouse 26.8.57, Docker 29.10.1-dind and redis_exporter v1.99.0.
