@@ -8,6 +8,11 @@ annotation in `charts/appwrite/Chart.yaml`.
 
 ## [Unreleased]
 
+### Security
+
+- `appwrite/browser` 0.3.23, `appwrite/embedding` 0.4.3, `appwrite/exiftool` 0.1.7 and `appwrite/postgres` 0.3.5, rebuilds with no code changes that pick up glibc 2.41-12+deb13u6, which clears the CVE-2026-136270 findings in 2.41-12+deb13u5. Postgres stays on PostgreSQL 18.
+- `appwrite/autogravity` 0.0.14, rebuilt with glibc 2.36-9+deb12u15 and util-linux 2.38.1-5+deb12u4, which clears the CVE-2026-136270 and CVE-2026-53613 findings in 0.0.13.
+
 ## [2.4.0] - 2026-12-09
 
 Appwrite 2.8.0, with its two Rust workers and the videos queue.

@@ -58,9 +58,9 @@ annotations:
     - name: appwrite-worker-mails
       image: docker.io/appwrite/appwrite:2.8.0-worker-mails
     - name: autogravity
-      image: ghcr.io/appwrite/autogravity:0.0.13
+      image: ghcr.io/appwrite/autogravity:0.0.14
     - name: browser
-      image: docker.io/appwrite/browser:0.3.22
+      image: docker.io/appwrite/browser:0.3.23
     - name: builds
       image: ghcr.io/open-runtimes/orchestrator/job-sidecar:5.1.0
     - name: clickhouse
@@ -68,17 +68,17 @@ annotations:
     - name: console
       image: docker.io/appwrite/new:1.2.401-self-hosted
     - name: database
-      image: docker.io/appwrite/postgres:0.3.4
+      image: docker.io/appwrite/postgres:0.3.5
     - name: database-exporter
       image: quay.io/prometheuscommunity/postgres-exporter:v0.21.1
     - name: dind
       image: docker.io/library/docker:29.10.1-dind
     - name: embedding
-      image: docker.io/appwrite/embedding:0.4.2
+      image: docker.io/appwrite/embedding:0.4.3
     - name: executor
       image: docker.io/openruntimes/executor:1.3.10
     - name: exiftool
-      image: ghcr.io/appwrite/exiftool:0.1.6
+      image: ghcr.io/appwrite/exiftool:0.1.7
     - name: geo
       image: docker.io/appwrite/geo:0.3.13
     - name: orchestrator
