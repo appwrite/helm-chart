@@ -1869,7 +1869,7 @@ geo:
     # -- Image repository.
     repository: appwrite/geo
     # -- Image tag.
-    tag: 0.3.12
+    tag: 0.3.13
     # -- Image digest.
     digest: ""
     # -- Image pull policy.
