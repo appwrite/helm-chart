@@ -8,6 +8,10 @@ annotation in `charts/appwrite/Chart.yaml`.
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-09
+
+Appwrite 2.8.0, with its two Rust workers and the videos queue.
+
 ### Added
 
 - Appwrite 2.8.0 (`appVersion`). It moves the `mails` and `executions` queues to two workers of their own, built as separate images (`appwrite/appwrite:<tag>-worker-mails` and `-worker-executions`), and the PHP worker no longer consumes them. The chart runs each as a Deployment of its own in every `workers.mode`, configured by `workers.queues.<queue>`; groups that list them leave them out, so existing `workers.groups` keep rendering. `image.digest` pins only the main image. An `image.tag` before 2.8.0 keeps both queues on the PHP worker and runs no `videos` worker.
