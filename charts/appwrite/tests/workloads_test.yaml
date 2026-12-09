@@ -71,6 +71,30 @@ tests:
           content: {name: _APP_WORKERS_NUM, value: "1"}
         documentIndex: 2
 
+  - it: keeps mails and executions on the PHP worker for an image.tag before 2.8.0
+    template: templates/workers/deployment.yaml
+    set:
+      image.tag: 2.7.5
+      workers.mode: separate
+    asserts:
+      - hasDocuments:
+          count: 18
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/appwrite/appwrite:2.7.5
+      - equal:
+          path: spec.template.spec.containers[0].command
+          value: [php, app/worker.php, mails]
+        documentSelector:
+          path: metadata.name
+          value: aw-appwrite-worker-mails
+      - equal:
+          path: spec.template.spec.containers[0].command
+          value: [php, app/worker.php, executions]
+        documentSelector:
+          path: metadata.name
+          value: aw-appwrite-worker-executions
+
   - it: inherits worker-wide settings
     template: templates/workers/deployment.yaml
     set:
@@ -167,6 +191,12 @@ tests:
         documentSelector:
           path: metadata.name
           value: aw-appwrite-worker-maintenance
+      - equal:
+          path: spec.template.spec.containers[0].command
+          value: [php, app/worker.php, functions]
+        documentSelector:
+          path: metadata.name
+          value: aw-appwrite-worker-functions
 
   - it: only mounts storage for queues that need it
     template: templates/workers/deployment.yaml
@@ -234,7 +264,7 @@ tests:
       workers.mode: grouped
       workers.groups:
         core:
-          queues: [databases, deletes, mails, certificates]
+          queues: [databases, deletes, functions, mails, certificates]
         usage:
           queues: [stats-usage, stats-resources]
           replicaCount: 2
@@ -247,11 +277,11 @@ tests:
           count: 7
       - equal:
           path: spec.template.spec.containers[0].command
-          value: [php, app/worker.php, "databases,deletes,certificates"]
+          value: [php, app/worker.php, "databases,deletes,functions,certificates"]
         documentIndex: 0
       - contains:
           path: spec.template.spec.containers[0].env
-          content: {name: _APP_WORKER_MAX_COROUTINES, value: "17"}
+          content: {name: _APP_WORKER_MAX_COROUTINES, value: "25"}
         documentIndex: 0
       - contains:
           path: spec.template.spec.containers[0].env
