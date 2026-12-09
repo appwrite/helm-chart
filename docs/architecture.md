@@ -266,8 +266,9 @@ a pod can hold processes × pools × pool size connections.
 So `connectionsMax` and `poolClients` set the API's and realtime's share, while
 `maxCoroutines` sets the workers'. With the defaults (`connectionsMax` 151,
 `poolClients` 15, one CPU per pod) the budget gives a pool size of 1, and the
-ceiling is 12 for the API, 2 for realtime, 158 for the combined worker, 16 for
-the scheduler and 2 each for maintenance and interval: 192 in all. The built-in
+ceiling is 12 for the API, 2 for realtime, 150 for the combined worker, 16 for
+the scheduler and 2 each for maintenance and interval: 184 in all. The
+`worker-mails` and `worker-executions` binaries don't use the main database. The built-in
 PostgreSQL sets `max_connections` to `connectionsMax + 20` (171) unless
 `database.builtin.maxConnections` says otherwise, and a worker only gets
 near its ceiling when it runs dozens of jobs at once.
