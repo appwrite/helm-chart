@@ -190,7 +190,7 @@ metadata:
   namespace: appwrite
 spec:
   instances: 3
-  imageName: docker.io/appwrite/postgres:0.3.4
+  imageName: docker.io/appwrite/postgres:0.3.5
   postgresql:
     parameters:
       max_connections: "500"          # from your connections ceiling
