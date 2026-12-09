@@ -21,6 +21,7 @@ the chart upgrades Appwrite. You can pin a different Appwrite version with
 | 2.3.6 | 2.7.4 |
 | 2.3.7 | 2.7.5 |
 | 2.3.8 | 2.7.5 |
+| 2.4.0 | 2.8.0 |
 
 The [changelog](../CHANGELOG.md) lists what changed in each chart version,
 and [version notes](#version-notes) what you have to do about it.
@@ -192,6 +193,23 @@ first. Each entry says what changed, what to do, and shows the values before
 and after. A release without an entry needs nothing beyond `helm upgrade`.
 When you skip versions, apply the entries of every version in between,
 oldest first.
+
+### To 2.4.0
+
+Appwrite 2.8.0 runs the `mails` and `executions` queues in two new
+Deployments, `worker-mails` and `worker-executions`, in every `workers.mode`,
+and adds a `videos` queue to the PHP worker. Nothing to change in your values:
+
+- If your `workers.groups` list `mails` or `executions`, those groups keep
+  rendering without them; size the new workers with
+  `workers.queues.mails` and `workers.queues.executions`.
+- With external databases, check that `max_connections` covers the new
+  budget in [external databases](external-databases.md) (184 with the
+  defaults).
+- Pods that mount `/storage` now also mount `/storage/videos`, on the same
+  volume.
+
+The migrate Job upgrades the data as usual.
 
 ### To 2.3.6
 
