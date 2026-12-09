@@ -8,6 +8,10 @@ annotation in `charts/appwrite/Chart.yaml`.
 
 ## [Unreleased]
 
+### Security
+
+- `appwrite/geo` 0.3.13, a rebuild with no code changes that picks up sqlite-libs 3.54.1-r0, which clears the high CVE-2026-119373, CVE-2026-119374 and CVE-2026-119379 findings in 3.53.4-r0.
+
 ## [2.3.8] - 2026-12-07
 
 ClickHouse 26.8.57, Docker 29.10.1-dind and redis_exporter v1.99.0.
