@@ -200,8 +200,9 @@ Appwrite 2.8.0 runs the `mails` and `executions` queues in two new
 Deployments, `worker-mails` and `worker-executions`, in every `workers.mode`,
 and adds a `videos` queue to the PHP worker. Nothing to change in your values:
 
-- If your `workers.groups` list `mails` or `executions`, those groups keep
-  rendering without them; size the new workers with
+- If your `workers.groups` list `mails` or `executions`, the chart drops
+  them from the group, and a group that listed nothing else no longer
+  renders. The group's settings don't carry over: size the new workers with
   `workers.queues.mails` and `workers.queues.executions`.
 - With external databases, check that `max_connections` covers the new
   budget in [external databases](external-databases.md) (184 with the
