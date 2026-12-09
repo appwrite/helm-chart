@@ -125,14 +125,14 @@ workers:
   mode: grouped
   groups:
     core:
-      queues: [databases, deletes, maintenance, mails, messaging, notifications, certificates, migrations, webhooks]
+      queues: [databases, deletes, maintenance, messaging, notifications, certificates, migrations, webhooks]
       resources:
         requests: {cpu: 500m, memory: 1Gi}
     usage:
       queues: [stats-usage, stats-resources]
       replicaCount: 2
     compute:
-      queues: [builds, jobs, functions, executions, screenshots]
+      queues: [builds, jobs, functions, screenshots, videos]
 
 ingress:
   enabled: true

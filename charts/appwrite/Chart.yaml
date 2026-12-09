@@ -3,10 +3,10 @@ name: appwrite
 description: Appwrite, the open-source backend platform, on Kubernetes. Deploys the API, console, realtime, workers and schedulers with optional built-in PostgreSQL, Redis and ClickHouse.
 type: application
 version: 2.3.8
-appVersion: "2.7.5"
+appVersion: "2.8.0"
 kubeVersion: ">=1.29.0-0"
 home: https://github.com/appwrite/helm-chart
-icon: https://raw.githubusercontent.com/appwrite/appwrite/2.7.5/public/images/logos/appwrite-icon.svg
+icon: https://raw.githubusercontent.com/appwrite/appwrite/2.8.0/public/images/logos/appwrite-icon.svg
 sources:
   - https://github.com/appwrite/helm-chart
   - https://github.com/appwrite/appwrite
@@ -44,7 +44,11 @@ annotations:
       description: Docker 29.10.1-dind for the executor and redis_exporter v1.99.0-alpine. Trivy reports the same high findings in them as in 29.9.3-dind and v1.96.0-alpine.
   artifacthub.io/images: |
     - name: appwrite
-      image: docker.io/appwrite/appwrite:2.7.5
+      image: docker.io/appwrite/appwrite:2.8.0
+    - name: appwrite-worker-executions
+      image: docker.io/appwrite/appwrite:2.8.0-worker-executions
+    - name: appwrite-worker-mails
+      image: docker.io/appwrite/appwrite:2.8.0-worker-mails
     - name: autogravity
       image: ghcr.io/appwrite/autogravity:0.0.13
     - name: browser
@@ -54,7 +58,7 @@ annotations:
     - name: clickhouse
       image: docker.io/clickhouse/clickhouse-server:26.8.57-alpine
     - name: console
-      image: docker.io/appwrite/new:1.2.181-self-hosted
+      image: docker.io/appwrite/new:1.2.401-self-hosted
     - name: database
       image: docker.io/appwrite/postgres:0.3.4
     - name: database-exporter
@@ -64,7 +68,7 @@ annotations:
     - name: embedding
       image: docker.io/appwrite/embedding:0.4.2
     - name: executor
-      image: docker.io/openruntimes/executor:1.3.9
+      image: docker.io/openruntimes/executor:1.3.10
     - name: exiftool
       image: ghcr.io/appwrite/exiftool:0.1.6
     - name: geo

@@ -12,12 +12,15 @@ app_version=$(yq '.appVersion' "$CHART/Chart.yaml")
 # Every map with registry, repository and tag is an image; name it after its
 # parent key (the component), "<datastore>-exporter" for a metrics exporter,
 # or "appwrite" for the top-level image. "builtin" is skipped so that
-# database.builtin.image is "database", not "builtin".
+# database.builtin.image is "database", not "builtin". The workers Appwrite
+# ships as binaries run "<tag>-worker-<name>" from the Appwrite repository.
 images=$(yq -r '
-  [.. | select(tag == "!!map" and has("registry") and has("repository") and has("tag"))
+  . as $values
+  | [.. | select(tag == "!!map" and has("registry") and has("repository") and has("tag"))
       | {"name": (path | map(select(. != "builtin")) | select(length > 1) | (select(.[-2] == "metrics") | .[-3] + "-exporter") // .[-2]) // "appwrite", "ref": (.registry + "/" + .repository + ":" + (.tag // ""))}]
+  + (["executions", "mails"] | map({"name": "appwrite-worker-" + ., "ref": $values.image.registry + "/" + $values.image.repository + ":" + ($values.image.tag // "") + "-worker-" + .}))
   | sort_by(.name) | .[] | "- name: " + .name + "\n  image: " + .ref' "$CHART/values.yaml" \
-  | sed "s/:\$/:$app_version/")
+  | sed -e "s/:\$/:$app_version/" -e "s/:-worker-/:$app_version-worker-/")
 
 # The security scan uploads each image's results under a category made from
 # its name; two images with one name overwrite each other's results.

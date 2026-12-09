@@ -1,6 +1,6 @@
 # Appwrite Helm chart
 
-![Version: 2.3.8](https://img.shields.io/badge/Version-2.3.8-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.7.5](https://img.shields.io/badge/AppVersion-2.7.5-informational?style=flat-square)
+![Version: 2.3.8](https://img.shields.io/badge/Version-2.3.8-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.8.0](https://img.shields.io/badge/AppVersion-2.8.0-informational?style=flat-square)
 
 Appwrite, the open-source backend platform, on Kubernetes. Deploys the API, console, realtime, workers and schedulers with optional built-in PostgreSQL, Redis and ClickHouse.
 
@@ -595,7 +595,7 @@ The SMTP server Appwrite sends mail through.
 | console.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | console.image.registry | string | `"docker.io"` | Image registry. |
 | console.image.repository | string | `"appwrite/new"` | Image repository. |
-| console.image.tag | string | `"1.2.181-self-hosted"` | Image tag. Pinned independently from appVersion so Console security updates can ship separately. |
+| console.image.tag | string | `"1.2.401-self-hosted"` | Image tag. Pinned independently from appVersion so Console security updates can ship separately. |
 | console.livenessProbe.enabled | bool | `true` | Enable the liveness probe. |
 | console.livenessProbe.failureThreshold | int | `3` | Consecutive failures before the probe counts as failed. |
 | console.livenessProbe.periodSeconds | int | `20` | Seconds between probes. |
@@ -724,7 +724,7 @@ The SMTP server Appwrite sends mail through.
 | tasks.tolerations | list | `[]` | Tolerations. Empty inherits `defaults.tolerations`. |
 | workers.affinity | object | `{}` | Affinity. Empty inherits `defaults.affinity`. |
 | workers.combined.cpuNum | string | `""` | CPUs Appwrite sizes its connection pools for (`_APP_CPU_NUM`). Derived from resources when empty. |
-| workers.combined.maxCoroutines | int | `83` | Coroutine budget used to size connection pools (`_APP_WORKER_MAX_COROUTINES`). The default is the sum of every queue's concurrency in Appwrite's own combined worker. |
+| workers.combined.maxCoroutines | int | `75` | Coroutine budget used to size connection pools (`_APP_WORKER_MAX_COROUTINES`). The default is the sum of every queue's concurrency in Appwrite's own combined worker. |
 | workers.combined.processes | int | `1` | Worker processes per pod (`_APP_WORKERS_NUM`). Must be 1: each process would consume the `databases` queue. |
 | workers.combined.replicaCount | int | `1` | Replicas. Capped at 1, because the `databases` queue must have a single consumer; use `separate` or `grouped` to scale other queues. |
 | workers.combined.resources | object | `{"limits":{"memory":"2Gi"},"requests":{"cpu":"250m","memory":"512Mi"}}` | Resource requests and limits. |
@@ -781,8 +781,8 @@ The SMTP server Appwrite sends mail through.
 | workers.queues.executions.autoscaling.maxReplicas | int | `5` | Maximum replicas. |
 | workers.queues.executions.autoscaling.minReplicas | int | `1` | Minimum replicas. |
 | workers.queues.executions.autoscaling.targetCPUUtilizationPercentage | int | `75` | Target average CPU utilisation, in percent. |
-| workers.queues.executions.enabled | bool | `true` | Consume the `executions` queue. Execution logs. |
-| workers.queues.executions.maxCoroutines | int | `8` | Concurrent jobs per process (`_APP_WORKER_MAX_COROUTINES`). |
+| workers.queues.executions.enabled | bool | `true` | Consume the `executions` queue. Writes execution logs to ClickHouse in batches. Runs the `<tag>-worker-executions` image in every mode. |
+| workers.queues.executions.maxCoroutines | int | `8` | Concurrent jobs (`_APP_WORKER_MAX_COROUTINES`). The executions worker batches its writes and doesn't read it. |
 | workers.queues.executions.replicaCount | int | `1` | Replicas. |
 | workers.queues.executions.resources | object | `{}` | Resource requests and limits. Empty inherits `workers.resources`. |
 | workers.queues.functions.autoscaling.enabled | bool | `false` | Create a HorizontalPodAutoscaler. |
@@ -805,8 +805,8 @@ The SMTP server Appwrite sends mail through.
 | workers.queues.mails.autoscaling.maxReplicas | int | `5` | Maximum replicas. |
 | workers.queues.mails.autoscaling.minReplicas | int | `1` | Minimum replicas. |
 | workers.queues.mails.autoscaling.targetCPUUtilizationPercentage | int | `75` | Target average CPU utilisation, in percent. |
-| workers.queues.mails.enabled | bool | `true` | Consume the `mails` queue. Emails. |
-| workers.queues.mails.maxCoroutines | int | `1` | Concurrent jobs per process (`_APP_WORKER_MAX_COROUTINES`). |
+| workers.queues.mails.enabled | bool | `true` | Consume the `mails` queue. Emails. Runs the `<tag>-worker-mails` image in every mode. |
+| workers.queues.mails.maxCoroutines | int | `6` | Concurrent deliveries (`_APP_WORKER_MAX_COROUTINES`). |
 | workers.queues.mails.replicaCount | int | `1` | Replicas. |
 | workers.queues.mails.resources | object | `{}` | Resource requests and limits. Empty inherits `workers.resources`. |
 | workers.queues.maintenance.enabled | bool | `true` | Consume the `maintenance` queue. Cleanup of projects nobody used in the last 30 days, in slices the scheduler hands out; each waits while the `deletes` queue is backed up. |
@@ -861,6 +861,14 @@ The SMTP server Appwrite sends mail through.
 | workers.queues.statsUsage.maxCoroutines | int | `8` | Concurrent jobs per process (`_APP_WORKER_MAX_COROUTINES`). |
 | workers.queues.statsUsage.replicaCount | int | `1` | Replicas. |
 | workers.queues.statsUsage.resources | object | `{}` | Resource requests and limits. Empty inherits `workers.resources`. |
+| workers.queues.videos.autoscaling.enabled | bool | `false` | Create a HorizontalPodAutoscaler. |
+| workers.queues.videos.autoscaling.maxReplicas | int | `5` | Maximum replicas. |
+| workers.queues.videos.autoscaling.minReplicas | int | `1` | Minimum replicas. |
+| workers.queues.videos.autoscaling.targetCPUUtilizationPercentage | int | `75` | Target average CPU utilisation, in percent. |
+| workers.queues.videos.enabled | bool | `true` | Consume the `videos` queue. Video transcoding with ffmpeg, which is CPU-bound: scale replicas, not concurrency. |
+| workers.queues.videos.maxCoroutines | int | `1` | Concurrent jobs per process (`_APP_WORKER_MAX_COROUTINES`). |
+| workers.queues.videos.replicaCount | int | `1` | Replicas. |
+| workers.queues.videos.resources | object | `{}` | Resource requests and limits. Empty inherits `workers.resources`. |
 | workers.queues.webhooks.autoscaling.enabled | bool | `false` | Create a HorizontalPodAutoscaler. |
 | workers.queues.webhooks.autoscaling.maxReplicas | int | `5` | Maximum replicas. |
 | workers.queues.webhooks.autoscaling.minReplicas | int | `1` | Minimum replicas. |
@@ -911,7 +919,7 @@ The build orchestrator and the executor.
 | compute.executor.image.digest | string | `""` | Image digest. |
 | compute.executor.image.registry | string | `"docker.io"` | Image registry. The executor image is pulled by the Docker daemon in the pod, not by the kubelet, so image pull secrets don't apply to it. |
 | compute.executor.image.repository | string | `"openruntimes/executor"` | Image repository. |
-| compute.executor.image.tag | string | `"1.3.9"` | Image tag. |
+| compute.executor.image.tag | string | `"1.3.10"` | Image tag. |
 | compute.executor.images | list | `[]` | Runtime images to pull when the executor starts (`OPR_EXECUTOR_IMAGES`). Empty derives them from `functionsRuntimes` and `sitesRuntimes`, e.g. `node-22` becomes `openruntimes/node:v5-22`; with both of those empty too, nothing is pulled ahead of the first executions. |
 | compute.executor.inactiveThreshold | int | `60` | Seconds a runtime may stay idle before it's removed (`OPR_EXECUTOR_INACTIVE_THRESHOLD`). The executor removes idle runtimes in its maintenance pass, so a runtime can stay up to one `maintenanceInterval` longer. |
 | compute.executor.maintenanceInterval | int | `3600` | Seconds between the executor's maintenance passes, which remove idle runtimes (`OPR_EXECUTOR_MAINTENANCE_INTERVAL`). |
@@ -1111,11 +1119,11 @@ Image, security contexts, scheduling defaults, names, labels and extra objects.
 | global.imageRegistry | string | `""` | Registry that replaces the registry of every image the chart renders, e.g. a pull-through cache. With `compute.enabled` it doesn't reach the runtime images (`openruntimes/*`) the executor and build Jobs pull from Docker Hub; see docs/executor.md#registries. |
 | global.storageClass | string | `""` | Storage class for every PersistentVolumeClaim that doesn't set its own. Empty uses the cluster default; `-` requests no class. |
 | image.allowUnsupportedVersion | bool | `false` | Allow an `image.tag` whose major version differs from the chart's appVersion. The chart's defaults and migrations are written for one major version; other majors are untested. |
-| image.digest | string | `""` | Image digest (`sha256:...`). When set it pins the image and the tag is informational. |
+| image.digest | string | `""` | Image digest (`sha256:...`). When set it pins the image and the tag is informational. It doesn't apply to the `<tag>-worker-<name>` images. |
 | image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | image.registry | string | `"docker.io"` | Image registry. |
 | image.repository | string | `"appwrite/appwrite"` | Image repository. |
-| image.tag | string | `""` | Image tag. Defaults to the chart appVersion. |
+| image.tag | string | `""` | Image tag. Defaults to the chart appVersion. The mails and executions workers run `<tag>-worker-<name>` from the same repository. |
 | nameOverride | string | `""` | Override the chart name used in resource names. |
 | podSecurityContext | object | `{"fsGroup":82,"fsGroupChangePolicy":"OnRootMismatch","runAsGroup":82,"runAsNonRoot":true,"runAsUser":82,"seccompProfile":{"type":"RuntimeDefault"}}` | Pod security context for every pod running the Appwrite image. UID/GID 82 is `www-data`, which owns `/storage` in the image. |
 | serviceAccount.annotations | object | `{}` | Annotations for the ServiceAccount. |

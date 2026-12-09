@@ -8,7 +8,7 @@ Usage: include "appwrite.deployment" (dict
   "values" .Values.api           component values (resources, scheduling, probes, ...)
   "parent" .Values.workers       optional group values consulted before `defaults`
   "appwrite" true                runs the Appwrite image with the shared env
-  "image" "repo:tag"             image reference (non-Appwrite components)
+  "image" "repo:tag"             image reference (non-Appwrite components, or an Appwrite worker image)
   "pullPolicy" "IfNotPresent"    image pull policy (non-Appwrite components)
   "command" (list ...)           container command
   "env" "<yaml list>"            extra container env (rendered YAML)
@@ -113,7 +113,7 @@ spec:
       containers:
         - name: {{ .component }}
           {{- if .appwrite }}
-          image: {{ include "appwrite.appwriteImage" $root }}
+          image: {{ .image | default (include "appwrite.appwriteImage" $root) }}
           imagePullPolicy: {{ $root.Values.image.pullPolicy }}
           {{- else }}
           image: {{ .image }}

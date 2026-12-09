@@ -3,7 +3,10 @@
 {{- $v := .values }}
 {{- if or (gt (int ($v.replicaCount | default 0)) 0) (and $v.autoscaling $v.autoscaling.enabled) }}
 ---
-{{- $extra := dict "_APP_WORKERS_NUM" ($v.processes | default 1) }}
+{{- $extra := dict }}
+{{- if not .binary }}
+{{- $_ := set $extra "_APP_WORKERS_NUM" ($v.processes | default 1) }}
+{{- end }}
 {{- with $v.maxCoroutines }}
 {{- $_ := set $extra "_APP_WORKER_MAX_COROUTINES" . }}
 {{- end }}
@@ -12,21 +15,27 @@
 {{- if and $v.autoscaling (not .singleton) }}
 {{- $autoscaling = $v.autoscaling.enabled | default false }}
 {{- end }}
-{{- include "appwrite.deployment" (dict
+{{- $deployment := dict
   "root" $
   "component" .component
   "role" "worker"
   "values" $v
   "parent" $w
   "appwrite" true
-  "command" (list "php" "app/worker.php" (join "," .queues))
   "env" $env
   "replicas" (ternary nil ($v.replicaCount | default 0) $autoscaling)
   "singleton" .singleton
   "spread" true
   "storage" .storage
   "certbot" .certbot
-  "initContainers" (include "appwrite.initContainer.waitForApi" $)
-) }}
+}}
+{{- if .binary }}
+{{- /* The worker's image runs its binary as the entrypoint. */}}
+{{- $_ := set $deployment "image" (include "appwrite.workerImage" (dict "root" $ "worker" (index .queues 0))) }}
+{{- else }}
+{{- $_ := set $deployment "command" (list "php" "app/worker.php" (join "," .queues)) }}
+{{- $_ := set $deployment "initContainers" (include "appwrite.initContainer.waitForApi" $) }}
+{{- end }}
+{{- include "appwrite.deployment" $deployment }}
 {{- end }}
 {{- end }}

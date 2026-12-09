@@ -8,6 +8,17 @@ annotation in `charts/appwrite/Chart.yaml`.
 
 ## [Unreleased]
 
+### Added
+
+- Appwrite 2.8.0 (`appVersion`). It moves the `mails` and `executions` queues to two workers of their own, built as separate images (`appwrite/appwrite:<tag>-worker-mails` and `-worker-executions`), and the PHP worker no longer consumes them. The chart runs each as a Deployment of its own in every `workers.mode`, configured by `workers.queues.<queue>`; groups that list them leave them out, so existing `workers.groups` keep rendering. `image.digest` pins only the main image. An `image.tag` before 2.8.0 keeps both queues on the PHP worker and runs no `videos` worker.
+- The `videos` queue (video transcoding), consumed by the combined worker, as `workers.queues.videos` in `separate` mode, and on its own in `grouped` mode unless a group lists it. Pods that mount `/storage` also mount `/storage/videos` on the shared volume and a per-pod `/storage/videos-tmp` emptyDir for ffmpeg.
+
+### Changed
+
+- Console 1.2.401-self-hosted and executor 1.3.10, the versions Appwrite 2.8.0 ships with.
+- `workers.combined.maxCoroutines` defaults to 75 and `workers.queues.mails.maxCoroutines` to 6, following the queues Appwrite 2.8.0 runs in each worker.
+- `files/env-defaults.yaml` regenerated from Appwrite 2.8.0: FCM push, the certificates provider, realtime boot timeout, storage cache, compute streaming, video and rendition retention settings, and `_APP_REVIEWS_AI_KEY` with `_APP_REVIEWS_AI_BASE_URL` in place of `_APP_REVIEWS_AI_GATEWAY_KEY`.
+
 ### Security
 
 - `appwrite/geo` 0.3.13, a rebuild with no code changes that picks up sqlite-libs 3.54.1-r0, which clears the high CVE-2026-119373, CVE-2026-119374 and CVE-2026-119379 findings in 3.53.4-r0.

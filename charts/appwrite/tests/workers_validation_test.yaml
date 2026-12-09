@@ -18,6 +18,15 @@ tests:
     asserts:
       - failedTemplate:
           errorPattern: unknown queue "bogus"
+  - it: rejects the videos queue for an image.tag before 2.8.0
+    set:
+      image.tag: 2.7.5
+      workers.mode: grouped
+      workers.groups:
+        a: {queues: [databases, videos]}
+    asserts:
+      - failedTemplate:
+          errorPattern: unknown queue "videos"
   - it: rejects queues in two groups
     set:
       workers.mode: grouped

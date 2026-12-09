@@ -333,8 +333,9 @@ pool size = max(1, floor(connectionsMax / (poolClients × cpuNum × workerPerCor
 | --- | --- | --- |
 | `api` | `cpuNum` × `appwrite.workerPerCore` (6) | 1 |
 | `realtime` | `realtime.processes` (1) | 1 |
-| `worker` (`combined`) | 1 | `workers.combined.maxCoroutines` (79) |
+| `worker` (`combined`) | 1 | `workers.combined.maxCoroutines` (75) |
 | `worker-<queue>` (`separate`) | 1 | the queue's `maxCoroutines` (1 or 8) |
+| `worker-mails`, `worker-executions` | none: they don't use the main database | |
 | `worker-<group>` (`grouped`) | the group's `processes` (1) | the group's `maxCoroutines`, by default the sum of its queues' |
 | `scheduler`, or `scheduler-*` and `stats-resources` | 1 | 8 |
 | `maintenance`, `interval`, `mqtt` | 1 | 1 |
@@ -354,11 +355,11 @@ two pools), the middle term of the formula is `floor(151 / (15 × 1 × 6))` = 1:
 | --- | --- | --- | --- | --- |
 | `api` | 1 | 6 | 1 | 12 |
 | `realtime` | 1 | 1 | 1 | 2 |
-| `worker` | 1 | 1 | 79 | 158 |
+| `worker` | 1 | 1 | 75 | 150 |
 | `scheduler` | 1 | 1 | 8 | 16 |
 | `maintenance` | 1 | 1 | 1 | 2 |
 | `interval` | 1 | 1 | 1 | 2 |
-| **Total** | | | | **192** |
+| **Total** | | | | **184** |
 
 From there, each extra API pod adds 12, and each extra worker replica adds
 twice its `maxCoroutines`. Raising `connectionsMax` to 270 with
