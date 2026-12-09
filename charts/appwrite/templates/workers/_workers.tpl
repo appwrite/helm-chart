@@ -6,12 +6,13 @@ a Deployment of its own, so groups written before Appwrite added it still
 render. A queue marked binary has a worker image of its own
 (`<tag>-worker-<name>`) and always runs in its own Deployment, in every mode;
 groups may still list it, and the chart leaves it out of them. Appwrite ships
-those images from 2.8.0: an `image.tag` pinned to an older release keeps the
-queues on the PHP worker.
+those images, and the videos queue, from 2.8.0: an `image.tag` pinned to an
+older release keeps mails and executions on the PHP worker and runs no videos
+worker.
 */}}
 {{- define "appwrite.workers.catalog" -}}
 {{- $tag := trimPrefix "v" (include "appwrite.version" .) }}
-{{- $binary := or (not (regexMatch "^[0-9]+\\.[0-9]+\\.[0-9]+" $tag)) (semverCompare ">=2.8.0-0" $tag) }}
+{{- $current := or (not (regexMatch "^[0-9]+\\.[0-9]+\\.[0-9]+" $tag)) (semverCompare ">=2.8.0-0" $tag) }}
 statsUsage: {name: stats-usage, coroutines: 8}
 statsResources: {name: stats-resources, coroutines: 1}
 webhooks: {name: webhooks, coroutines: 8}
@@ -22,14 +23,16 @@ builds: {name: builds, coroutines: 8, storage: true}
 jobs: {name: jobs, coroutines: 8, storage: true}
 screenshots: {name: screenshots, coroutines: 4, storage: true}
 certificates: {name: certificates, coroutines: 8, storage: true, certbot: true}
-executions: {name: executions, coroutines: 8, binary: {{ $binary }}}
+executions: {name: executions, coroutines: 8, binary: {{ $current }}}
 functions: {name: functions, coroutines: 8}
-mails: {name: mails, coroutines: 6, binary: {{ $binary }}}
+mails: {name: mails, coroutines: 6, binary: {{ $current }}}
 notifications: {name: notifications, coroutines: 1}
 alerts: {name: alerts, coroutines: 8, optional: true}
 messaging: {name: messaging, coroutines: 1, storage: true}
 migrations: {name: migrations, coroutines: 1, storage: true}
+{{- if $current }}
 videos: {name: videos, coroutines: 1, storage: true, optional: true}
+{{- end }}
 {{- end }}
 
 {{/*

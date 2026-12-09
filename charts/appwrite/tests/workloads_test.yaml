@@ -77,8 +77,9 @@ tests:
       image.tag: 2.7.5
       workers.mode: separate
     asserts:
+      # Every queue but videos, which Appwrite adds in 2.8.0.
       - hasDocuments:
-          count: 18
+          count: 17
       - equal:
           path: spec.template.spec.containers[0].image
           value: docker.io/appwrite/appwrite:2.7.5
@@ -94,6 +95,23 @@ tests:
         documentSelector:
           path: metadata.name
           value: aw-appwrite-worker-executions
+
+  - it: runs no videos worker in grouped mode for an image.tag before 2.8.0
+    template: templates/workers/deployment.yaml
+    set:
+      image.tag: 2.7.5
+      workers.mode: grouped
+      workers.groups:
+        core:
+          queues: [databases, deletes, mails, certificates]
+    asserts:
+      # The group, and alerts and maintenance, which it doesn't list.
+      - hasDocuments:
+          count: 3
+      - equal:
+          path: spec.template.spec.containers[0].command
+          value: [php, app/worker.php, "databases,deletes,mails,certificates"]
+        documentIndex: 0
 
   - it: inherits worker-wide settings
     template: templates/workers/deployment.yaml
