@@ -13,7 +13,7 @@ permissions:
 
 env:
   GATEWAY_API_VERSION: v1.7.0
-  TRAEFIK_CHART_VERSION: 41.7.1
+  TRAEFIK_CHART_VERSION: 43.1.0
 
 jobs:
   functions:
