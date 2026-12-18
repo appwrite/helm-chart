@@ -8,6 +8,10 @@ annotation in `charts/appwrite/Chart.yaml`.
 
 ## [Unreleased]
 
+## [2.4.1] - 2026-12-18
+
+Appwrite 2.8.1 and executor 1.3.12 on PHP 8.5.14, and rebuilt service images.
+
 ### Security
 
 - Appwrite 2.8.1 (`appVersion`) and executor 1.3.12, both rebuilt on PHP 8.5.14, the [2026-12-17 PHP security release](https://www.php.net/archive/2026.php#2026-12-17-1) with 15 advisories. 2.8.1 also updates webonyx/graphql-php to 15.53.2, symfony/http-client to 7.4.27 and symfony/serializer to 8.1.15 for published advisories, among them GraphQL queries that exhaust memory or CPU during validation. It uses the same migration as 2.8.0, so the migrate Job changes no data on an install already on 2.8, and it adds no environment variables.
