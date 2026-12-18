@@ -3,10 +3,10 @@ name: appwrite
 description: Appwrite, the open-source backend platform, on Kubernetes. Deploys the API, console, realtime, workers and schedulers with optional built-in PostgreSQL, Redis and ClickHouse.
 type: application
 version: 2.4.0
-appVersion: "2.8.0"
+appVersion: "2.8.1"
 kubeVersion: ">=1.29.0-0"
 home: https://github.com/appwrite/helm-chart
-icon: https://raw.githubusercontent.com/appwrite/appwrite/2.8.0/public/images/logos/appwrite-icon.svg
+icon: https://raw.githubusercontent.com/appwrite/appwrite/2.8.1/public/images/logos/appwrite-icon.svg
 sources:
   - https://github.com/appwrite/helm-chart
   - https://github.com/appwrite/appwrite
@@ -52,11 +52,11 @@ annotations:
       description: '`appwrite/geo` 0.3.13, a rebuild with no code changes that picks up sqlite-libs 3.54.1-r0, which clears the high CVE-2026-119373, CVE-2026-119374 and CVE-2026-119379 findings in 3.53.4-r0.'
   artifacthub.io/images: |
     - name: appwrite
-      image: docker.io/appwrite/appwrite:2.8.0
+      image: docker.io/appwrite/appwrite:2.8.1
     - name: appwrite-worker-executions
-      image: docker.io/appwrite/appwrite:2.8.0-worker-executions
+      image: docker.io/appwrite/appwrite:2.8.1-worker-executions
     - name: appwrite-worker-mails
-      image: docker.io/appwrite/appwrite:2.8.0-worker-mails
+      image: docker.io/appwrite/appwrite:2.8.1-worker-mails
     - name: autogravity
       image: ghcr.io/appwrite/autogravity:0.0.14
     - name: browser
@@ -76,7 +76,7 @@ annotations:
     - name: embedding
       image: docker.io/appwrite/embedding:0.4.3
     - name: executor
-      image: docker.io/openruntimes/executor:1.3.10
+      image: docker.io/openruntimes/executor:1.3.12
     - name: exiftool
       image: ghcr.io/appwrite/exiftool:0.1.7
     - name: geo

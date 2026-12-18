@@ -10,6 +10,7 @@ annotation in `charts/appwrite/Chart.yaml`.
 
 ### Security
 
+- Appwrite 2.8.1 (`appVersion`) and executor 1.3.12, both rebuilt on PHP 8.5.14, the [2026-12-17 PHP security release](https://www.php.net/archive/2026.php#2026-12-17-1) with 15 advisories. 2.8.1 also updates webonyx/graphql-php to 15.53.2, symfony/http-client to 7.4.27 and symfony/serializer to 8.1.15 for published advisories, among them GraphQL queries that exhaust memory or CPU during validation. It uses the same migration as 2.8.0, so the migrate Job changes no data on an install already on 2.8, and it adds no environment variables.
 - `appwrite/browser` 0.3.23, `appwrite/embedding` 0.4.3, `appwrite/exiftool` 0.1.7 and `appwrite/postgres` 0.3.5, rebuilds with no code changes that pick up glibc 2.41-12+deb13u6, which clears the CVE-2026-136270 findings in 2.41-12+deb13u5. Postgres stays on PostgreSQL 18.
 - `appwrite/autogravity` 0.0.14, rebuilt with glibc 2.36-9+deb12u15 and util-linux 2.38.1-5+deb12u4, which clears the CVE-2026-136270 and CVE-2026-53613 findings in 0.0.13.
 - `appwrite/geo` 0.3.14, a rebuild with no code changes that picks up python3 3.14.11-r0, which clears the high CVE-2026-115791 findings in 3.14.10-r2.
