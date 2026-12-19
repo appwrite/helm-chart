@@ -63,7 +63,7 @@ annotations:
     - name: builds
       image: ghcr.io/open-runtimes/orchestrator/job-sidecar:5.1.0
     - name: clickhouse
-      image: docker.io/clickhouse/clickhouse-server:26.8.57-alpine
+      image: docker.io/clickhouse/clickhouse-server:26.8.69-alpine
     - name: console
       image: docker.io/appwrite/new:1.2.401-self-hosted
     - name: database
@@ -71,7 +71,7 @@ annotations:
     - name: database-exporter
       image: quay.io/prometheuscommunity/postgres-exporter:v0.21.1
     - name: dind
-      image: docker.io/library/docker:29.10.1-dind
+      image: docker.io/library/docker:29.10.2-dind
     - name: embedding
       image: docker.io/appwrite/embedding:0.4.3
     - name: executor
@@ -87,5 +87,5 @@ annotations:
     - name: redis-exporter
       image: docker.io/oliver006/redis_exporter:v1.99.0-alpine
     - name: s3
-      image: docker.io/chrislusf/seaweedfs:4.56
+      image: docker.io/chrislusf/seaweedfs:4.58
   artifacthub.io/displayName: Appwrite

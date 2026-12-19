@@ -580,7 +580,7 @@ clickhouse:
       # -- Image repository.
       repository: clickhouse/clickhouse-server
       # -- Image tag.
-      tag: 26.8.57-alpine
+      tag: 26.8.69-alpine
       # -- Image digest.
       digest: ""
       # -- Image pull policy.
@@ -708,7 +708,7 @@ storage:
         # -- Image repository.
         repository: chrislusf/seaweedfs
         # -- Image tag.
-        tag: "4.56"
+        tag: "4.58"
         # -- Image digest.
         digest: ""
         # -- Image pull policy.
@@ -870,7 +870,7 @@ compute:
         # -- Image repository of the Docker daemon, also used to start the executor.
         repository: library/docker
         # -- Image tag.
-        tag: 29.10.1-dind
+        tag: 29.10.2-dind
         # -- Image digest.
         digest: ""
         # -- Image pull policy.
