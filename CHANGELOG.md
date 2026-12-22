@@ -8,6 +8,10 @@ annotation in `charts/appwrite/Chart.yaml`.
 
 ## [Unreleased]
 
+### Security
+
+- `appwrite/geo` 0.3.17, rebuilt with glib 2.88.4-r1, busybox 1.37.0-r35 and sqlite-libs 3.54.1-r1, which clears the critical CVE-2026-58016 and the high CVE-2026-124747, CVE-2026-38754 and CVE-2026-119586 findings in 0.3.14. It also moves the service to utopia-php/fetch 1.
+
 ## [2.4.1] - 2026-12-18
 
 Appwrite 2.8.1 and executor 1.3.12 on PHP 8.5.14, and rebuilt service images.
