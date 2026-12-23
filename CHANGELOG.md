@@ -11,6 +11,7 @@ annotation in `charts/appwrite/Chart.yaml`.
 ### Security
 
 - `appwrite/geo` 0.3.17, rebuilt with glib 2.88.4-r1, busybox 1.37.0-r35 and sqlite-libs 3.54.1-r1, which clears the critical CVE-2026-58016 and the high CVE-2026-124747, CVE-2026-38754 and CVE-2026-119586 findings in 0.3.14. It also moves the service to utopia-php/fetch 1.
+- Console 1.2.518-self-hosted, with domutils 4.1.2, es-toolkit 1.54.0, cross-spawn 7.1.2 and DOMPurify 3.5.2, for CVE-2026-145164, CVE-2026-145165, CVE-2026-144776, CVE-2026-137197 and CVE-2026-144292.
 
 ## [2.4.1] - 2026-12-18
 
