@@ -50,11 +50,11 @@ tests:
           count: 3
       - equal:
           path: spec.template.spec.containers[0].image
-          value: registry.example.com/appwrite/appwrite:2.8.1-worker-executions
+          value: registry.example.com/appwrite/appwrite:2.8.2-worker-executions
         documentIndex: 1
       - equal:
           path: spec.template.spec.containers[0].image
-          value: registry.example.com/appwrite/appwrite:2.8.1-worker-mails
+          value: registry.example.com/appwrite/appwrite:2.8.2-worker-mails
         documentIndex: 2
       - notExists:
           path: spec.template.spec.containers[0].command
