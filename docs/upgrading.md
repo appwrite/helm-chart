@@ -23,12 +23,13 @@ the chart upgrades Appwrite. You can pin a different Appwrite version with
 | 2.3.8 | 2.7.5 |
 | 2.4.0 | 2.8.0 |
 | 2.4.1 | 2.8.1 |
+| 2.4.2 | 2.8.2 |
 
 The [changelog](../CHANGELOG.md) lists what changed in each chart version,
 and [version notes](#version-notes) what you have to do about it.
 
 What CI tests: a fresh install of the `appVersion`, and an upgrade from the
-published chart 2.1.0 (Appwrite 2.6.1) with default values, including the
+published chart 2.4.1 (Appwrite 2.8.1) with default values, including the
 data migration.
 
 ## What happens during an upgrade
