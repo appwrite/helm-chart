@@ -29,7 +29,7 @@ The [changelog](../CHANGELOG.md) lists what changed in each chart version,
 and [version notes](#version-notes) what you have to do about it.
 
 What CI tests: a fresh install of the `appVersion`, and an upgrade from the
-published chart 2.1.0 (Appwrite 2.6.1) with default values, including the
+published chart 2.4.1 (Appwrite 2.8.1) with default values, including the
 data migration.
 
 ## What happens during an upgrade
