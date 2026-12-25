@@ -84,7 +84,7 @@ jobs:
       - name: Install helm-unittest
         run: |
           # Helm 4 installs the signed release archive; Helm 3 only installs from git.
-          if helm version --short | grep -q '^v4'; then
+          if [[ "$(helm version --short)" == v4* ]]; then
             v="${HELM_UNITTEST_VERSION#v}"
             helm plugin install "https://github.com/helm-unittest/helm-unittest/releases/download/${HELM_UNITTEST_VERSION}/unittest-${v}.tgz" --verify=false
           else

@@ -131,7 +131,9 @@ jobs:
       - name: Check the API runs the new version (the migration hook must succeed for the upgrade to pass)
         if: matrix.upgrade-from
         run: |
-          kubectl -n appwrite get deployment appwrite-api -o jsonpath='{.metadata.annotations.appwrite/version}' | grep -qx "$(awk '/^appVersion:/ {gsub(/"/, "", $2); print $2}' charts/appwrite/Chart.yaml)"
+          running=$(kubectl -n appwrite get deployment appwrite-api -o jsonpath='{.metadata.annotations.appwrite/version}')
+          expected=$(awk '/^appVersion:/ {gsub(/"/, "", $2); print $2}' charts/appwrite/Chart.yaml)
+          [[ "$running" == "$expected" ]]
       - name: helm test
         run: make helm-test
       - name: Smoke test

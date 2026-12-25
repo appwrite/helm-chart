@@ -8,6 +8,13 @@ annotation in `charts/appwrite/Chart.yaml`.
 
 ## [Unreleased]
 
+### Security
+
+- `chrislusf/seaweedfs` 4.59 (the built-in S3 storage), which clears every fixable high finding in 4.56: CVE-2026-107494, CVE-2026-124709, CVE-2026-124747, CVE-2026-140044, CVE-2026-38754, CVE-2026-97044, CVE-2026-97048, CVE-2026-97049, CVE-2026-97050 and CVE-2026-97053.
+- ClickHouse 26.8.75-alpine, the newest patch of the 26.8 LTS line, which clears the high CVE-2026-124747 finding in 26.8.57.
+- redis_exporter v1.100.0-alpine, which clears the high CVE-2026-116591, CVE-2026-97044, CVE-2026-97048, CVE-2026-97049, CVE-2026-97050 and CVE-2026-97053 findings in v1.99.0.
+- Docker 29.10.2-dind for the executor, which clears the high CVE-2026-116591 finding in 29.10.1. Trivy still reports the other high findings of 29.10.1 in it.
+
 ## [2.4.2] - 2026-12-24
 
 Appwrite 2.8.2 and Console 1.2.518, with a rebuilt geo service.

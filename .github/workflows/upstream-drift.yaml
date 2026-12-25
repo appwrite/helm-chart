@@ -40,7 +40,8 @@ jobs:
             exit 0
           fi
           title="Appwrite ${latest} is available"
-          if gh issue list --state open --search "in:title \"${title}\"" --json number --jq '.[0].number' | grep -q .; then
+          existing=$(gh issue list --state open --search "in:title \"${title}\"" --json number --jq '.[0].number')
+          if [[ -n "$existing" ]]; then
             echo "issue already open"
             exit 0
           fi
