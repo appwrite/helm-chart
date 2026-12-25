@@ -17,7 +17,7 @@ permissions:
 
 env:
   # Run from the image, pinned by digest, rather than an installer action.
-  TRIVY_IMAGE: docker.io/aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+  TRIVY_IMAGE: docker.io/aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
 
 jobs:
   prepare:
@@ -104,7 +104,7 @@ jobs:
           persist-credentials: false
       - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
         with:
-          version: v4.3.2
+          version: v4.3.3
       - name: Render every ci/ scenario
         run: |
           mkdir -p rendered

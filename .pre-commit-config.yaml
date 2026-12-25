@@ -1,7 +1,7 @@
 # Optional local hooks: `pre-commit install`. CI runs the same checks via `make test`.
 repos:
   - repo: https://github.com/norwoodj/helm-docs
-    rev: v1.14.2
+    rev: v1.16.1
     hooks:
       - id: helm-docs-built
         args: [--chart-search-root=charts, --template-files=README.md.gotmpl]
