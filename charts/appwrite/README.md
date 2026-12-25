@@ -207,7 +207,7 @@ kubectl -n appwrite delete pvc -l app.kubernetes.io/instance=appwrite
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | levivannoort |  | <https://github.com/levivannoort> |
 
@@ -314,7 +314,7 @@ The main database, built-in PostgreSQL or your own, and the optional DocumentsDB
 | database.builtin.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | database.builtin.image.registry | string | `"docker.io"` | Image registry. |
 | database.builtin.image.repository | string | `"appwrite/postgres"` | Image repository. Appwrite's image is PostgreSQL 18 with the extensions Appwrite needs. |
-| database.builtin.image.tag | string | `"0.3.5"` | Image tag. |
+| database.builtin.image.tag | string | `"0.3.6"` | Image tag. |
 | database.builtin.maxConnections | string | `""` | `max_connections`. Defaults to `database.connectionsMax` + 20; the chart rejects a value below `connectionsMax`. |
 | database.builtin.metrics.enabled | bool | `false` | Run a postgres_exporter sidecar and expose it on port 9187 of the Service. See docs/production.md#monitoring. |
 | database.builtin.metrics.image.digest | string | `""` | Image digest. |
@@ -391,7 +391,7 @@ Built-in or your own.
 | redis.builtin.metrics.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | redis.builtin.metrics.image.registry | string | `"docker.io"` | Image registry. |
 | redis.builtin.metrics.image.repository | string | `"oliver006/redis_exporter"` | Image repository. |
-| redis.builtin.metrics.image.tag | string | `"v1.99.0-alpine"` | Image tag. |
+| redis.builtin.metrics.image.tag | string | `"v1.100.0-alpine"` | Image tag. |
 | redis.builtin.metrics.resources | object | `{"limits":{"memory":"128Mi"},"requests":{"cpu":"10m","memory":"32Mi"}}` | Resource requests and limits of the exporter. |
 | redis.builtin.nodeSelector | object | `{}` | Node selector. Empty inherits `defaults.nodeSelector`. |
 | redis.builtin.persistence.accessModes | list | `["ReadWriteOnce"]` | Access modes. |
@@ -432,7 +432,7 @@ Built-in or your own.
 | clickhouse.builtin.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | clickhouse.builtin.image.registry | string | `"docker.io"` | Image registry. |
 | clickhouse.builtin.image.repository | string | `"clickhouse/clickhouse-server"` | Image repository. |
-| clickhouse.builtin.image.tag | string | `"26.8.57-alpine"` | Image tag. |
+| clickhouse.builtin.image.tag | string | `"26.8.75-alpine"` | Image tag. |
 | clickhouse.builtin.metrics.enabled | bool | `false` | Serve ClickHouse's built-in Prometheus endpoint on port 9363 of the Service (`/metrics`). No sidecar. See docs/production.md#monitoring. |
 | clickhouse.builtin.nodeSelector | object | `{}` | Node selector. Empty inherits `defaults.nodeSelector`. |
 | clickhouse.builtin.persistence.accessModes | list | `["ReadWriteOnce"]` | Access modes. |
@@ -479,7 +479,7 @@ Where files go (the volume or S3), and the `/storage` volume.
 | storage.s3.builtin.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | storage.s3.builtin.image.registry | string | `"docker.io"` | Image registry. |
 | storage.s3.builtin.image.repository | string | `"chrislusf/seaweedfs"` | Image repository. |
-| storage.s3.builtin.image.tag | string | `"4.56"` | Image tag. |
+| storage.s3.builtin.image.tag | string | `"4.59"` | Image tag. |
 | storage.s3.builtin.nodeSelector | object | `{}` | Node selector. Empty inherits `defaults.nodeSelector`. |
 | storage.s3.builtin.persistence.accessModes | list | `["ReadWriteOnce"]` | Access modes. |
 | storage.s3.builtin.persistence.annotations | object | `{}` | Annotations for the PersistentVolumeClaim. |
@@ -912,7 +912,7 @@ The build orchestrator and the executor.
 | compute.executor.dind.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | compute.executor.dind.image.registry | string | `"docker.io"` | Image registry. |
 | compute.executor.dind.image.repository | string | `"library/docker"` | Image repository of the Docker daemon, also used to start the executor. |
-| compute.executor.dind.image.tag | string | `"29.10.1-dind"` | Image tag. |
+| compute.executor.dind.image.tag | string | `"29.10.2-dind"` | Image tag. |
 | compute.executor.dind.volume | object | `{}` | Volume source for the Docker daemon's images and containers, e.g. `{ephemeral: {volumeClaimTemplate: ...}}`. Empty is an `emptyDir` of at most 20Gi; runtime images are pulled again when the pod is replaced. |
 | compute.executor.existingSecret | string | `""` | Secret in the executor namespace with the keys `executor-secret`, `s3-access-key` and `s3-secret-key`. Pods can't read Secrets in other namespaces, so it's required when `compute.secrets.existingSecret` or an S3 `secretName` (`storage.s3.accessKeyId`) is set. Otherwise the chart creates it. |
 | compute.executor.extraEnv | list | `[]` | Extra environment variables for the executor. Variables named `OPR_EXECUTOR_*` are passed on to it, e.g. `OPR_EXECUTOR_DOCKER_HUB_USERNAME` and `OPR_EXECUTOR_DOCKER_HUB_PASSWORD` to pull runtime images as a Docker Hub user. |
@@ -976,7 +976,7 @@ The build orchestrator and the executor.
 | autogravity.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | autogravity.image.registry | string | `"ghcr.io"` | Image registry. |
 | autogravity.image.repository | string | `"appwrite/autogravity"` | Image repository. |
-| autogravity.image.tag | string | `"0.0.14"` | Image tag. |
+| autogravity.image.tag | string | `"0.0.15"` | Image tag. |
 | autogravity.modelBackend | string | `"focalnet"` | Model backend (`MODEL_BACKEND`). |
 | autogravity.nodeSelector | object | `{}` | Node selector. Empty inherits `defaults.nodeSelector`. |
 | autogravity.podAnnotations | object | `{}` | Pod annotations, merged over `defaults.podAnnotations`. |
@@ -1020,7 +1020,7 @@ The build orchestrator and the executor.
 | embedding.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | embedding.image.registry | string | `"docker.io"` | Image registry. |
 | embedding.image.repository | string | `"appwrite/embedding"` | Image repository. |
-| embedding.image.tag | string | `"0.4.3"` | Image tag. |
+| embedding.image.tag | string | `"0.4.4"` | Image tag. |
 | embedding.models | list | `["nomic-embed-text"]` | Models to load (`EMBEDDING_MODELS`). |
 | embedding.nodeSelector | object | `{}` | Node selector. Empty inherits `defaults.nodeSelector`. |
 | embedding.persistence.enabled | bool | `true` | Keep downloaded models in a PersistentVolumeClaim. |
@@ -1148,7 +1148,7 @@ Image, security contexts, scheduling defaults, names, labels and extra objects.
 | exiftool.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | exiftool.image.registry | string | `"ghcr.io"` | Image registry. |
 | exiftool.image.repository | string | `"appwrite/exiftool"` | Image repository. |
-| exiftool.image.tag | string | `"0.1.7"` | Image tag. |
+| exiftool.image.tag | string | `"0.1.8"` | Image tag. |
 | exiftool.nodeSelector | object | `{}` | Node selector. Empty inherits `defaults.nodeSelector`. |
 | exiftool.podAnnotations | object | `{}` | Pod annotations, merged over `defaults.podAnnotations`. |
 | exiftool.podLabels | object | `{}` | Pod labels, merged over `defaults.podLabels`. |

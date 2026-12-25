@@ -55,27 +55,27 @@ annotations:
     - name: appwrite-worker-mails
       image: docker.io/appwrite/appwrite:2.8.2-worker-mails
     - name: autogravity
-      image: ghcr.io/appwrite/autogravity:0.0.14
+      image: ghcr.io/appwrite/autogravity:0.0.15
     - name: browser
       image: docker.io/appwrite/browser:0.3.23
     - name: builds
       image: ghcr.io/open-runtimes/orchestrator/job-sidecar:5.1.0
     - name: clickhouse
-      image: docker.io/clickhouse/clickhouse-server:26.8.57-alpine
+      image: docker.io/clickhouse/clickhouse-server:26.8.75-alpine
     - name: console
       image: docker.io/appwrite/new:1.2.518-self-hosted
     - name: database
-      image: docker.io/appwrite/postgres:0.3.5
+      image: docker.io/appwrite/postgres:0.3.6
     - name: database-exporter
       image: quay.io/prometheuscommunity/postgres-exporter:v0.21.1
     - name: dind
-      image: docker.io/library/docker:29.10.1-dind
+      image: docker.io/library/docker:29.10.2-dind
     - name: embedding
-      image: docker.io/appwrite/embedding:0.4.3
+      image: docker.io/appwrite/embedding:0.4.4
     - name: executor
       image: docker.io/openruntimes/executor:1.3.12
     - name: exiftool
-      image: ghcr.io/appwrite/exiftool:0.1.7
+      image: ghcr.io/appwrite/exiftool:0.1.8
     - name: geo
       image: docker.io/appwrite/geo:0.3.17
     - name: orchestrator
@@ -83,7 +83,7 @@ annotations:
     - name: redis
       image: docker.io/library/redis:7.4.12-alpine
     - name: redis-exporter
-      image: docker.io/oliver006/redis_exporter:v1.99.0-alpine
+      image: docker.io/oliver006/redis_exporter:v1.100.0-alpine
     - name: s3
-      image: docker.io/chrislusf/seaweedfs:4.56
+      image: docker.io/chrislusf/seaweedfs:4.59
   artifacthub.io/displayName: Appwrite
