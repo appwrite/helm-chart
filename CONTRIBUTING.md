@@ -9,7 +9,7 @@ Thanks for helping improve the Appwrite Helm chart.
 | [Helm](https://helm.sh) | 4.3.x | everything |
 | [chart-testing](https://github.com/helm/chart-testing) (`ct`) | 3.14.x | `make lint` |
 | [yamllint](https://github.com/adrienverge/yamllint) | 1.35+ | `ct lint` |
-| [helm-docs](https://github.com/norwoodj/helm-docs) | 1.14.x | `make docs` |
+| [helm-docs](https://github.com/norwoodj/helm-docs) | 1.16.x | `make docs` |
 | [kubeconform](https://github.com/yannh/kubeconform) | 0.8.x | `make kubeconform`, `make examples` |
 | [yq](https://github.com/mikefarah/yq) | 4.x (the Go one) | `make images` |
 | Python | 3 | `make schema` |
