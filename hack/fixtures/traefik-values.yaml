@@ -20,4 +20,5 @@ ingressClass:
   enabled: true
   isDefaultClass: true
 service:
-  type: ClusterIP
+  spec:
+    type: ClusterIP
