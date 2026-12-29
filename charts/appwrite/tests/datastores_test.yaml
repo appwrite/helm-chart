@@ -27,7 +27,7 @@ tests:
     asserts:
       - equal:
           path: spec.template.spec.containers[0].image
-          value: docker.io/appwrite/postgres:0.3.6
+          value: docker.io/appwrite/postgres:0.3.7
 
   - it: passes extra PostgreSQL settings
     template: templates/postgresql/statefulset.yaml

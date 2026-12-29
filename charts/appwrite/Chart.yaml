@@ -65,7 +65,7 @@ annotations:
     - name: console
       image: docker.io/appwrite/new:1.2.518-self-hosted
     - name: database
-      image: docker.io/appwrite/postgres:0.3.6
+      image: docker.io/appwrite/postgres:0.3.7
     - name: database-exporter
       image: quay.io/prometheuscommunity/postgres-exporter:v0.21.1
     - name: dind
