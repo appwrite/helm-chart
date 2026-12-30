@@ -22,6 +22,7 @@ annotation in `charts/appwrite/Chart.yaml`.
 - `appwrite/autogravity` 0.0.15, rebuilt with Go 1.26.12 and shadow 4.13.1+dfsg1-0+deb12u1, which clears the high CVE-2026-150246, CVE-2026-97044, CVE-2026-97048, CVE-2026-97049 and CVE-2026-97053 findings in 0.0.14.
 - `appwrite/embedding` 0.4.4, rebuilt with shadow 4.17.5-0+deb13u1, which clears the high CVE-2026-150246 finding in 0.4.3.
 - `appwrite/postgres` 0.3.7, rebuilt with MariaDB client libraries 1:11.8.10+ds-0+deb13u1, which clears the high CVE-2026-101679, CVE-2026-101775 and CVE-2026-101796 findings in 0.3.6. It also picks up PostGIS 3.7.1 and GDAL 3.13.4.
+- Console 1.2.534-self-hosted, which no longer ships `tar` 8.0.2, for CVE-2026-162048 and CVE-2026-162092.
 
 ## [2.4.2] - 2026-12-24
 

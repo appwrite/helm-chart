@@ -63,7 +63,7 @@ annotations:
     - name: clickhouse
       image: docker.io/clickhouse/clickhouse-server:26.8.75-alpine
     - name: console
-      image: docker.io/appwrite/new:1.2.518-self-hosted
+      image: docker.io/appwrite/new:1.2.534-self-hosted
     - name: database
       image: docker.io/appwrite/postgres:0.3.7
     - name: database-exporter
