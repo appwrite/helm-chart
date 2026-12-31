@@ -11,6 +11,7 @@ annotation in `charts/appwrite/Chart.yaml`.
 ### Changed
 
 - `appwrite/postgres` 0.3.6 ships pgvector 1.0.0 in place of 0.8.7. Existing vector indexes keep working, and `ALTER EXTENSION vector UPDATE` in each database moves its extension version. pgvector 1.0 changes two defaults: HNSW scans are now iterative, which can slow down queries that filter by distance, and IVFFlat probes default to the square root of the index's lists. The [pgvector 1.0 upgrade notes](https://github.com/pgvector/pgvector/blob/v1.0.0/README.md#10) show how to keep the old behaviour.
+- `appwrite/browser` 0.4.6 replaces its JavaScript server with one written in Rust; the API Appwrite uses is unchanged. It takes three captures at a time by default and queues the rest, and stops Chromium after five idle minutes. `MAX_CONCURRENT_CAPTURES` and `BROWSER_IDLE_TIMEOUT_MS` in `browser.extraEnv` change that, and 0 turns either off. The image is larger, about 360 MB compressed instead of 257 MB.
 
 ### Security
 
@@ -23,6 +24,7 @@ annotation in `charts/appwrite/Chart.yaml`.
 - `appwrite/embedding` 0.4.4, rebuilt with shadow 4.17.5-0+deb13u1, which clears the high CVE-2026-150246 finding in 0.4.3.
 - `appwrite/postgres` 0.3.7, rebuilt with MariaDB client libraries 1:11.8.10+ds-0+deb13u1, which clears the high CVE-2026-101679, CVE-2026-101775 and CVE-2026-101796 findings in 0.3.6. It also picks up PostGIS 3.7.1 and GDAL 3.13.4.
 - Console 1.2.534-self-hosted, which no longer ships `tar` 8.0.2, for CVE-2026-162048 and CVE-2026-162092.
+- `appwrite/browser` 0.4.6, with `ws` 7.5.16 and 8.23.4 and shadow 4.17.5-0+deb13u1, which clears the high CVE-2026-162250, CVE-2026-162251, CVE-2026-162252, CVE-2026-162253 and CVE-2026-150246 findings in 0.3.23.
 
 ## [2.4.2] - 2026-12-24
 

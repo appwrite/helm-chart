@@ -1962,7 +1962,7 @@ browser:
     # -- Image repository.
     repository: appwrite/browser
     # -- Image tag.
-    tag: 0.3.23
+    tag: 0.4.6
     # -- Image digest.
     digest: ""
     # -- Image pull policy.
