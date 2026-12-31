@@ -77,7 +77,7 @@ annotations:
     - name: exiftool
       image: ghcr.io/appwrite/exiftool:0.1.8
     - name: geo
-      image: docker.io/appwrite/geo:0.3.17
+      image: docker.io/appwrite/geo:0.3.18
     - name: orchestrator
       image: ghcr.io/open-runtimes/orchestrator/jobs-service:5.1.0
     - name: redis
