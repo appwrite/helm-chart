@@ -61,7 +61,7 @@ annotations:
     - name: builds
       image: ghcr.io/open-runtimes/orchestrator/job-sidecar:5.1.0
     - name: clickhouse
-      image: docker.io/clickhouse/clickhouse-server:26.8.75-alpine
+      image: docker.io/clickhouse/clickhouse-server:26.8.83-alpine
     - name: console
       image: docker.io/appwrite/new:1.2.534-self-hosted
     - name: database
@@ -85,5 +85,5 @@ annotations:
     - name: redis-exporter
       image: docker.io/oliver006/redis_exporter:v1.100.0
     - name: s3
-      image: docker.io/chrislusf/seaweedfs:4.59
+      image: docker.io/chrislusf/seaweedfs:4.60
   artifacthub.io/displayName: Appwrite
