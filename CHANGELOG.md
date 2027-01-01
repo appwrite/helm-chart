@@ -25,7 +25,8 @@ annotation in `charts/appwrite/Chart.yaml`.
 - `appwrite/postgres` 0.3.7, rebuilt with MariaDB client libraries 1:11.8.10+ds-0+deb13u1, which clears the high CVE-2026-101679, CVE-2026-101775 and CVE-2026-101796 findings in 0.3.6. It also picks up PostGIS 3.7.1 and GDAL 3.13.4.
 - Console 1.2.534-self-hosted, which no longer ships `tar` 8.0.2, for CVE-2026-162048 and CVE-2026-162092.
 - `appwrite/browser` 0.4.6, with `ws` 7.5.16 and 8.23.4 and shadow 4.17.5-0+deb13u1, which clears the high CVE-2026-162250, CVE-2026-162251, CVE-2026-162252, CVE-2026-162253 and CVE-2026-150246 findings in 0.3.23.
-- `appwrite/geo` 0.3.18, rebuilt with sqlite-libs 3.54.1-r2, which clears the high CVE-2026-154739 and CVE-2026-154740 findings in 0.3.17.
+- `appwrite/geo` 0.3.19, rebuilt with sqlite-libs 3.54.1-r2 and Go 1.27.5, which clears the high CVE-2026-154739, CVE-2026-154740, CVE-2026-97044, CVE-2026-97048, CVE-2026-97049, CVE-2026-97050 and CVE-2026-97053 findings in 0.3.17. It also moves to PHP 8.5.14 and Swoole 6.3.0.
+- Executor 1.3.13, rebuilt with sqlite-libs 3.54.1-r2, which clears the high CVE-2026-154739 and CVE-2026-154740 findings in 1.3.12. Its code is unchanged.
 
 ## [2.4.2] - 2026-12-24
 
