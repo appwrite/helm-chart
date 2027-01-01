@@ -146,6 +146,26 @@ tests:
           path: spec.template.spec.containers[1].securityContext.readOnlyRootFilesystem
           value: true
 
+  - it: runs the redis exporter without Alpine and with the Redis password
+    template: templates/redis/statefulset.yaml
+    set:
+      redis.builtin.metrics.enabled: true
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[1].name
+          value: metrics
+      - matchRegex:
+          path: spec.template.spec.containers[1].image
+          pattern: ^docker\.io/oliver006/redis_exporter:v\d+\.\d+\.\d+$
+      - contains:
+          path: spec.template.spec.containers[1].env
+          content:
+            name: REDIS_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: aw-appwrite
+                key: redis-password
+
   - it: exposes the exporter port on the Service
     template: templates/postgresql/service.yaml
     set:
