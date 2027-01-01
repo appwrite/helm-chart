@@ -391,7 +391,7 @@ Built-in or your own.
 | redis.builtin.metrics.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | redis.builtin.metrics.image.registry | string | `"docker.io"` | Image registry. |
 | redis.builtin.metrics.image.repository | string | `"oliver006/redis_exporter"` | Image repository. |
-| redis.builtin.metrics.image.tag | string | `"v1.100.0-alpine"` | Image tag. |
+| redis.builtin.metrics.image.tag | string | `"v1.100.0"` | Image tag. |
 | redis.builtin.metrics.resources | object | `{"limits":{"memory":"128Mi"},"requests":{"cpu":"10m","memory":"32Mi"}}` | Resource requests and limits of the exporter. |
 | redis.builtin.nodeSelector | object | `{}` | Node selector. Empty inherits `defaults.nodeSelector`. |
 | redis.builtin.persistence.accessModes | list | `["ReadWriteOnce"]` | Access modes. |
