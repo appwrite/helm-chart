@@ -539,7 +539,7 @@ redis:
         # -- Image repository.
         repository: oliver006/redis_exporter
         # -- Image tag.
-        tag: v1.100.0-alpine
+        tag: v1.100.0
         # -- Image digest.
         digest: ""
         # -- Image pull policy.

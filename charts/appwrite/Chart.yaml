@@ -83,7 +83,7 @@ annotations:
     - name: redis
       image: docker.io/library/redis:7.4.12-alpine
     - name: redis-exporter
-      image: docker.io/oliver006/redis_exporter:v1.100.0-alpine
+      image: docker.io/oliver006/redis_exporter:v1.100.0
     - name: s3
       image: docker.io/chrislusf/seaweedfs:4.59
   artifacthub.io/displayName: Appwrite
